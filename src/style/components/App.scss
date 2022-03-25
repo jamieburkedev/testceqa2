@@ -1,0 +1,114 @@
+.headerTopPadding{
+  padding-top: 130px;
+}
+
+.headerTopEnvPadding{
+  padding-top: 170px;
+}
+
+.headerTopHomePagePadding{
+  padding-top: 90px;
+}
+
+.headerTopHomePageEnvPadding{
+  padding-top: 100px;
+}
+
+.branding .header-organization-banner img {
+  padding-right: 15px;
+}
+
+.centered {
+  left: 50%;
+  text-align: center;
+}
+
+/* MEDIA QUERIES */
+@media screen and (max-width: 991px) {
+  .headerTopPadding{
+      padding-top: 150px;
+  }  
+
+  .headerTopEnvPadding{
+      padding-top: 180px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .headerTopPadding{
+      padding-top: 120px;
+  }   
+
+  .headerTopEnvPadding{
+      padding-top: 160px;
+  }
+ 
+  .headerTopHomePageEnvPadding{
+      padding-top: 130px;
+  }
+}
+
+@media screen and (max-width: 575px) {
+
+}
+
+@media screen and (max-width: 443px) {
+  .headerTopPadding{
+      padding-top: 140px;
+  }  
+
+  .headerTopEnvPadding{
+      padding-top: 190px;
+  }
+}
+
+@media screen and (max-width: 351px) {
+  .headerTopPadding{
+      padding-top: 180px;
+  }  
+
+  .headerTopEnvPadding{
+      padding-top: 220px;
+  }
+}
+
+
+@media screen and (max-width: 269px) {
+  .headerTopPadding{
+      padding-top: 160px;
+  }  
+
+  .headerTopEnvPadding{
+      padding-top: 210px;
+  }
+}
+
+@media screen and (max-width: 262px) {
+  .headerTopHomePagePadding{
+      padding-top: 110px;
+  }  
+
+  .headerTopHomePageEnvPadding{
+      padding-top: 160px;
+  }
+}
+
+@media screen and (max-width: 230px) {
+  .headerTopPadding{
+      padding-top: 200px;
+  }  
+
+  .headerTopEnvPadding{
+      padding-top: 240px;
+  }
+}
+
+@media screen and (max-width: 193px) {
+  .headerTopPadding{
+      padding-top: 220px;
+  }  
+
+  .headerTopEnvPadding{
+      padding-top: 270px;
+  }
+}

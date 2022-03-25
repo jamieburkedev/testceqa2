@@ -1,0 +1,58 @@
+{
+  "name": "state-template-starter",
+  "description": "Starter kit for CA State template styled React projects using the state-template package.",
+  "author": "California Department of Technology",
+  "version": "0.2.4",
+  "repository": {
+    "type": "git",
+    "url": "https://odibpas.visualstudio.com/React%20State%20Template/_git/React%20State%20Template%20Starter"
+  },
+  "scripts": {
+    "start": "node ./scripts/start",
+    "build": "node ./scripts/build",
+    "test": "react-scripts test --coverage --watchAll=false --transformIgnorePatterns \"node_modules/(?!(state-template))/\"",
+    "test:watch": "react-scripts test --transformIgnorePatterns \"node_modules/(?!(state-template))/\"",
+    "analyze": "source-map-explorer ./build/static/js/*.js",
+    "lint": "eslint src/**/*.js"
+  },
+  "dependencies": {
+    "prop-types": "^15.7.2",
+    "react": "^16.14.0",
+    "react-app-polyfill": "^1.0.6",
+    "react-dom": "^16.14.0",
+    "react-redux": "^7.2.5",
+    "react-router-dom": "^5.3.0",
+    "redux": "^4.1.1",
+    "redux-actions": "^2.6.5",
+    "redux-form": "^8.3.7",
+    "redux-saga": "^1.1.3",
+    "reselect": "^4.0.0",
+    "state-template": "^0.4.45"
+  },
+  "devDependencies": {
+    "@types/jest": "^24.9.1",
+    "env-cmd": "^10.1.0",
+    "enzyme": "^3.11.0",
+    "enzyme-adapter-react-16": "^1.15.6",
+    "enzyme-to-json": "^3.6.2",
+    "eslint-config-airbnb": "^18.2.1",
+    "mockdate": "^2.0.5",
+    "react-scripts": "^3.4.4",
+    "source-map-explorer": "^1.8.0"
+  },
+  "jest": {
+    "resetMocks": true,
+    "snapshotSerializers": [
+      "enzyme-to-json/serializer"
+    ]
+  },
+  "engines": {
+    "npm": ">=5",
+    "node": ">=8.15.1"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "> 1%",
+    "IE 11"
+  ]
+}

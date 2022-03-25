@@ -1,0 +1,37 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DataContent should render 1`] = `
+<ContextProvider
+  value={null}
+>
+  <DataContent
+    exampleData={
+      Array [
+        Object {
+          "id": 1,
+          "value": "v1",
+        },
+        Object {
+          "id": 2,
+          "value": "v2",
+        },
+      ]
+    }
+    exampleDataDispatch={[Function]}
+    exampleDataSelector={Array []}
+    getExampleData={[MockFunction]}
+    lastFetched={1234567}
+    lastFetchedSelector={null}
+    refresh={0.3242432442}
+    store={
+      Object {
+        "@@observable": [Function],
+        "dispatch": [Function],
+        "getState": [Function],
+        "replaceReducer": [Function],
+        "subscribe": [Function],
+      }
+    }
+  />
+</ContextProvider>
+`;

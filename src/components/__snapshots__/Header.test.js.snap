@@ -1,0 +1,437 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Header should render correctly 1`] = `
+<header
+  className="global-header right"
+  style={
+    Object {
+      "position": "fixed",
+    }
+  }
+>
+  <UtilityHeader
+    contactLink={
+      Object {
+        "href": "https://cdt.ca.gov/support/",
+        "text": "",
+      }
+    }
+    settingsChildren={null}
+    title=""
+    toggleSettingsOpen={[Function]}
+  />
+  <SettingsBar
+    isSettingsOpen={false}
+    toggleSettingsOpen={[Function]}
+  />
+  <Branding
+    alt="Application logo"
+    href=""
+    src="/images/logo.png"
+    to=""
+  />
+  <div
+    className="navigation-search"
+  >
+    <MobileControls
+      routes={
+        Array [
+          Object {
+            "icon": "ca-gov-icon-home",
+            "key": "home",
+            "name": "Home",
+            "path": "/",
+          },
+          Object {
+            "icon": "ca-gov-icon-pencil-edit",
+            "key": "form",
+            "name": "Form",
+            "path": "/form",
+          },
+          Object {
+            "icon": "ca-gov-icon-question-line",
+            "key": "help",
+            "name": "Help",
+            "path": "/help",
+          },
+          Object {
+            "icon": "ca-gov-icon-time",
+            "key": "data",
+            "name": "Data",
+            "path": "/data",
+          },
+        ]
+      }
+      toggleMobileOpen={[Function]}
+    />
+    <Navigation
+      isMobileOpen={false}
+      routes={
+        Array [
+          Object {
+            "icon": "ca-gov-icon-home",
+            "key": "home",
+            "name": "Home",
+            "path": "/",
+          },
+          Object {
+            "icon": "ca-gov-icon-pencil-edit",
+            "key": "form",
+            "name": "Form",
+            "path": "/form",
+          },
+          Object {
+            "icon": "ca-gov-icon-question-line",
+            "key": "help",
+            "name": "Help",
+            "path": "/help",
+          },
+          Object {
+            "icon": "ca-gov-icon-time",
+            "key": "data",
+            "name": "Data",
+            "path": "/data",
+          },
+        ]
+      }
+      toggleMobileOpen={[Function]}
+    />
+  </div>
+</header>
+`;
+
+exports[`Header should render development header 1`] = `
+<header
+  className="global-header right"
+  style={
+    Object {
+      "position": "fixed",
+    }
+  }
+>
+  <div
+    style={
+      Object {
+        "backgroundColor": "blueviolet",
+        "color": "white",
+        "fontSize": "xx-large",
+        "textAlign": "center",
+      }
+    }
+  >
+    DEVELOPMENT
+  </div>
+  <UtilityHeader
+    contactLink={
+      Object {
+        "href": "https://cdt.ca.gov/support/",
+        "text": "",
+      }
+    }
+    settingsChildren={null}
+    title=""
+    toggleSettingsOpen={[Function]}
+  />
+  <SettingsBar
+    isSettingsOpen={false}
+    toggleSettingsOpen={[Function]}
+  />
+  <Branding
+    alt="Application logo"
+    href=""
+    src="/images/logo.png"
+    to=""
+  />
+  <div
+    className="navigation-search"
+  >
+    <MobileControls
+      routes={
+        Array [
+          Object {
+            "icon": "ca-gov-icon-home",
+            "key": "home",
+            "name": "Home",
+            "path": "/",
+          },
+          Object {
+            "icon": "ca-gov-icon-pencil-edit",
+            "key": "form",
+            "name": "Form",
+            "path": "/form",
+          },
+          Object {
+            "icon": "ca-gov-icon-question-line",
+            "key": "help",
+            "name": "Help",
+            "path": "/help",
+          },
+          Object {
+            "icon": "ca-gov-icon-time",
+            "key": "data",
+            "name": "Data",
+            "path": "/data",
+          },
+        ]
+      }
+      toggleMobileOpen={[Function]}
+    />
+    <Navigation
+      isMobileOpen={false}
+      routes={
+        Array [
+          Object {
+            "icon": "ca-gov-icon-home",
+            "key": "home",
+            "name": "Home",
+            "path": "/",
+          },
+          Object {
+            "icon": "ca-gov-icon-pencil-edit",
+            "key": "form",
+            "name": "Form",
+            "path": "/form",
+          },
+          Object {
+            "icon": "ca-gov-icon-question-line",
+            "key": "help",
+            "name": "Help",
+            "path": "/help",
+          },
+          Object {
+            "icon": "ca-gov-icon-time",
+            "key": "data",
+            "name": "Data",
+            "path": "/data",
+          },
+        ]
+      }
+      toggleMobileOpen={[Function]}
+    />
+  </div>
+</header>
+`;
+
+exports[`Header should render localhost header 1`] = `
+<header
+  className="global-header right"
+  style={
+    Object {
+      "position": "fixed",
+    }
+  }
+>
+  <div
+    style={
+      Object {
+        "backgroundColor": "goldenrod",
+        "color": "white",
+        "fontSize": "xx-large",
+        "textAlign": "center",
+      }
+    }
+  >
+    LOCALHOST
+  </div>
+  <UtilityHeader
+    contactLink={
+      Object {
+        "href": "https://cdt.ca.gov/support/",
+        "text": "",
+      }
+    }
+    settingsChildren={null}
+    title=""
+    toggleSettingsOpen={[Function]}
+  />
+  <SettingsBar
+    isSettingsOpen={false}
+    toggleSettingsOpen={[Function]}
+  />
+  <Branding
+    alt="Application logo"
+    href=""
+    src="/images/logo.png"
+    to=""
+  />
+  <div
+    className="navigation-search"
+  >
+    <MobileControls
+      routes={
+        Array [
+          Object {
+            "icon": "ca-gov-icon-home",
+            "key": "home",
+            "name": "Home",
+            "path": "/",
+          },
+          Object {
+            "icon": "ca-gov-icon-pencil-edit",
+            "key": "form",
+            "name": "Form",
+            "path": "/form",
+          },
+          Object {
+            "icon": "ca-gov-icon-question-line",
+            "key": "help",
+            "name": "Help",
+            "path": "/help",
+          },
+          Object {
+            "icon": "ca-gov-icon-time",
+            "key": "data",
+            "name": "Data",
+            "path": "/data",
+          },
+        ]
+      }
+      toggleMobileOpen={[Function]}
+    />
+    <Navigation
+      isMobileOpen={false}
+      routes={
+        Array [
+          Object {
+            "icon": "ca-gov-icon-home",
+            "key": "home",
+            "name": "Home",
+            "path": "/",
+          },
+          Object {
+            "icon": "ca-gov-icon-pencil-edit",
+            "key": "form",
+            "name": "Form",
+            "path": "/form",
+          },
+          Object {
+            "icon": "ca-gov-icon-question-line",
+            "key": "help",
+            "name": "Help",
+            "path": "/help",
+          },
+          Object {
+            "icon": "ca-gov-icon-time",
+            "key": "data",
+            "name": "Data",
+            "path": "/data",
+          },
+        ]
+      }
+      toggleMobileOpen={[Function]}
+    />
+  </div>
+</header>
+`;
+
+exports[`Header should render user acceptance header 1`] = `
+<header
+  className="global-header right"
+  style={
+    Object {
+      "position": "fixed",
+    }
+  }
+>
+  <div
+    style={
+      Object {
+        "backgroundColor": "darkgreen",
+        "color": "white",
+        "fontSize": "xx-large",
+        "textAlign": "center",
+      }
+    }
+  >
+    USER ACCEPTANCE
+  </div>
+  <UtilityHeader
+    contactLink={
+      Object {
+        "href": "https://cdt.ca.gov/support/",
+        "text": "",
+      }
+    }
+    settingsChildren={null}
+    title=""
+    toggleSettingsOpen={[Function]}
+  />
+  <SettingsBar
+    isSettingsOpen={false}
+    toggleSettingsOpen={[Function]}
+  />
+  <Branding
+    alt="Application logo"
+    href=""
+    src="/images/logo.png"
+    to=""
+  />
+  <div
+    className="navigation-search"
+  >
+    <MobileControls
+      routes={
+        Array [
+          Object {
+            "icon": "ca-gov-icon-home",
+            "key": "home",
+            "name": "Home",
+            "path": "/",
+          },
+          Object {
+            "icon": "ca-gov-icon-pencil-edit",
+            "key": "form",
+            "name": "Form",
+            "path": "/form",
+          },
+          Object {
+            "icon": "ca-gov-icon-question-line",
+            "key": "help",
+            "name": "Help",
+            "path": "/help",
+          },
+          Object {
+            "icon": "ca-gov-icon-time",
+            "key": "data",
+            "name": "Data",
+            "path": "/data",
+          },
+        ]
+      }
+      toggleMobileOpen={[Function]}
+    />
+    <Navigation
+      isMobileOpen={false}
+      routes={
+        Array [
+          Object {
+            "icon": "ca-gov-icon-home",
+            "key": "home",
+            "name": "Home",
+            "path": "/",
+          },
+          Object {
+            "icon": "ca-gov-icon-pencil-edit",
+            "key": "form",
+            "name": "Form",
+            "path": "/form",
+          },
+          Object {
+            "icon": "ca-gov-icon-question-line",
+            "key": "help",
+            "name": "Help",
+            "path": "/help",
+          },
+          Object {
+            "icon": "ca-gov-icon-time",
+            "key": "data",
+            "name": "Data",
+            "path": "/data",
+          },
+        ]
+      }
+      toggleMobileOpen={[Function]}
+    />
+  </div>
+</header>
+`;

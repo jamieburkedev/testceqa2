@@ -1,0 +1,21 @@
+.global-header {
+    z-index: 1500;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+body {
+    margin-bottom:120px;
+    /* bottom = footer height */
+ 
+}
+footer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 90px;
+    width: 100%;
+    overflow:hidden;
+}

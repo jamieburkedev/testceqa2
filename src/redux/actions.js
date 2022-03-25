@@ -1,0 +1,23 @@
+import { createAction } from 'redux-actions';
+
+import * as C from './constants';
+
+export const getExampleData = createAction(C.GET_EXAMPLE_DATA);
+export const getExampleDataSuccess = createAction(C.GET_EXAMPLE_DATA_SUCCESS);
+
+export const getAuth = createAction(C.GET_AUTH);
+export const getAuthSuccess = createAction(C.GET_AUTH_SUCCESS);
+
+export const loginUser = createAction(C.LOGIN_USER);
+export const logoutUser = createAction(C.LOGOUT_USER);
+
+export const getUserProfile = createAction(C.GET_USER_PROFILE);
+export const getUserProfileSuccess = createAction(C.GET_USER_PROFILE_SUCCESS);
+
+export const initApp = createAction(C.INIT_APP);
+
+export const setAccessToken = createAction(C.SET_ACCESS_TOKEN);
+
+export const getUserProfilePicture = createAction(C.GET_USER_PROFILE_PICTURE);
+export const getUserProfilePictureSuccess = createAction(C.GET_USER_PROFILE_PICTURE_SUCCESS);
+
