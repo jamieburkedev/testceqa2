@@ -6,7 +6,7 @@ import AuthHomePage from 'containers/AuthHomePage';
 import NotFoundPage from 'containers/NotFoundPage';
 
 export const HeaderRoutes = (auth) => {
-  let routes = [];
+  const routes = [];
   const authHomePage = {
     key: 'AuthHomePage',
     name: 'Auth Home',
@@ -45,21 +45,19 @@ export const HeaderRoutes = (auth) => {
   // This control which icons(s) a user sees.  Very helpful if developing an application which has roles.
   if (auth && auth.isAuthenticated) {
     routes.push(authHomePage);
-  }
-  else {
+  } else {
     routes.push(homePage);
   }
 
   routes.push(formPage);
   routes.push(helpPage);
-  routes.push(dataPage)
+  routes.push(dataPage);
 
   return routes;
 };
 
-
 export const Routes = (auth) => {
-  let routes = [];
+  const routes = [];
 
   const homePage = {
     key: 'home',
@@ -116,13 +114,12 @@ export const Routes = (auth) => {
   // This control which pages a user has accsss to.  Very helpful if developing an application which has roles.
   if (auth && auth.isAuthenticated) {
     routes.push(authHomePage);
-  }
-  else {
+  } else {
     routes.push(homePage);
   }
 
   routes.push(formPage);
-  routes.push(helpPage)
+  routes.push(helpPage);
   routes.push(dataPage);
   routes.push(notFoundPage);
 

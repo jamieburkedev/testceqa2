@@ -1,5 +1,5 @@
 import {
-  all, takeEvery, call, put
+  all, takeEvery, call, put,
 } from 'redux-saga/effects';
 import { withAsync, api, azureAuth2 } from 'state-template';
 import jwt_decode from 'jwt-decode';
@@ -34,8 +34,7 @@ export function* appMsalToken(input) {
 
   yield msalConfig.msalInstance.instance.acquireTokenSilent(app).then((response) => {
     accessToken = response.accessToken;
-
-  }).catch((e) => {
+  }).catch(() => {
     // eslint-disable-next-line no-console
     msalConfig.msalInstance.instance.acquireTokenSilent(app).then((response) => {
       accessToken = response.accessToken;

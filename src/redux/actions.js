@@ -20,4 +20,3 @@ export const setAccessToken = createAction(C.SET_ACCESS_TOKEN);
 
 export const getUserProfilePicture = createAction(C.GET_USER_PROFILE_PICTURE);
 export const getUserProfilePictureSuccess = createAction(C.GET_USER_PROFILE_PICTURE_SUCCESS);
-
