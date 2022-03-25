@@ -15,21 +15,29 @@ export const AuthHomePageContent = (props) => {
     window.scrollTo(0, 0);
   }, []);
 
-
   const diplayUserInfo = () => {
     if (authSelector) {
       return (
         <p>
-          <strong>Given Name: </strong>{authSelector.givenName}<br />
-          <strong>Surname: </strong>{authSelector.surname}<br />
-          <strong>Display Name: </strong>{authSelector.displayName}<br />
-          <strong>Mail: </strong>{authSelector.mail}<br />
-          <strong>Job Title: </strong>{authSelector.jobTitle}
+          <strong>Given Name: </strong>
+          {authSelector.givenName}
+          <br />
+          <strong>Surname: </strong>
+          {authSelector.surname}
+          <br />
+          <strong>Display Name: </strong>
+          {authSelector.displayName}
+          <br />
+          <strong>Mail: </strong>
+          {authSelector.mail}
+          <br />
+          <strong>Job Title: </strong>
+          {authSelector.jobTitle}
         </p>
 
-      )
+      );
     }
-  }
+  };
 
   return (
     <div className={headerPadding()}>

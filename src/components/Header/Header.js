@@ -93,7 +93,7 @@ const Header = (props) => {
     }
 
     return null;
-  }
+  };
 
   return (
     <header
@@ -129,10 +129,13 @@ const Header = (props) => {
 
 Header.propTypes = {
   authSelector: T.object,
+  authenticationMode: T.string.isRequired,
+  isAuthenticated: T.bool,
 };
 
 Header.defaultProps = {
   authSelector: null,
+  isAuthenticated: null,
 };
 
 export const mapStateToProps = createStructuredSelector({
