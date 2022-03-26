@@ -15,7 +15,7 @@ const AppMsal = (props) => {
     authSelector, initApp, getAuthDispatch,
   } = props;
 
-  const { MSAL, AUTHENTICATION_METHOD, AUTHENTICATION_TYPES, API_SCOPES, FOOTER_LINKS, CONTACT_LINK } = window.config;
+  const { MSAL, AUTHENTICATION_METHOD, AUTHENTICATION_TYPES, API_SCOPES, FOOTER_LINKS } = window.config;
 
   const isMsalAuthenticated = useIsAuthenticated();
   const msalInstance = azureAuth2.useMsalInstance();
@@ -60,7 +60,7 @@ const AppMsal = (props) => {
       <UnauthenticatedTemplate>
         <Routing routes={Routes(authSelector)} redirect={'/not-found'} />
       </UnauthenticatedTemplate>
-      <Footer footerLinks={FOOTER_LINKS} contactLink={CONTACT_LINK} />
+      <Footer footerLinks={FOOTER_LINKS} />
     </>
   );
 };

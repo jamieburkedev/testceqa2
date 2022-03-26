@@ -23,6 +23,46 @@
   text-align: center;
 }
 
+.homePageButton {
+ position: absolute;
+ bottom: 10px;
+ text-align: center;
+ right: 110px;
+ left: 110px;
+ }
+
+ .homeCard {
+  display: flex;
+  flex-direction: column;
+  height: 30vh;
+}
+
+.homeCardButton {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  align-self: center;
+}
+
+/* BUTTONS */
+.btn-custom-teal-outline,  .btn-custom-teal-outline:active {
+  border-color: #298f45;
+  background-color: white;
+  color:  #298f45;
+}
+
+.btn-custom-teal-outline:hover {
+  background-color: #298f45;
+  border-color: #298f45;
+  color:  #ffffff;
+}
+
+.btn-custom-teal-outline:disabled{
+  background-color: #ffffff;
+  border-color: #298f45;
+  color:  #298f45;
+}
+
 /* MEDIA QUERIES */
 @media screen and (max-width: 991px) {
   .headerTopPadding{
@@ -44,7 +84,7 @@
   }
  
   .headerTopHomePageEnvPadding{
-      padding-top: 130px;
+      padding-top: 160px;
   }
 }
 

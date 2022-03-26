@@ -1,8 +1,8 @@
 {
-  "name": "state-template-starter",
-  "description": "Starter kit for CA State template styled React projects using the state-template package.",
+  "name": "ceqa-portal",
+  "description": "The Submission Portal allows for the submitting, approving and publishing of documents of CEQA documents",
   "author": "California Department of Technology",
-  "version": "0.2.4",
+  "version": "0.0.1",
   "repository": {
     "type": "git",
     "url": "https://odibpas.visualstudio.com/React%20State%20Template/_git/React%20State%20Template%20Starter"

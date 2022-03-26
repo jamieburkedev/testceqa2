@@ -11,7 +11,7 @@ const AppNoAuth = (props) => {
     initApp,
   } = props;
 
-  const { AUTHENTICATION_METHOD, AUTHENTICATION_TYPES, FOOTER_LINKS, CONTACT_LINK } = window.config;
+  const { AUTHENTICATION_METHOD, AUTHENTICATION_TYPES, FOOTER_LINKS } = window.config;
 
   useEffect(() => {
     const authenticationMode = AUTHENTICATION_TYPES.NONE;
@@ -22,7 +22,7 @@ const AppNoAuth = (props) => {
     <>
       <Header authenticationMode={AUTHENTICATION_METHOD} />
       <Routing routes={Routes()} redirect={'/not-found'} />
-      <Footer footerLinks={FOOTER_LINKS} contactLink={CONTACT_LINK} />
+      <Footer footerLinks={FOOTER_LINKS} />
     </>
   );
 };
