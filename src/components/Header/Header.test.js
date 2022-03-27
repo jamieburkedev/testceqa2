@@ -1,7 +1,7 @@
 import React from 'react';
 import { shallow } from 'enzyme';
 import { UtilityHeader } from 'state-template';
-import Header, { displayEnvironment } from './Header'
+import Header, { displayEnvironment } from './Header';
 
 const props = {
   isSettingsOpen: false,
@@ -18,7 +18,7 @@ describe('Header', () => {
 
   it('should render localhost header', () => {
     delete global.window.config;
-    global.window.config = { ENVIRONMENT: "localhost" };
+    global.window.config = { ENVIRONMENT: 'localhost' };
     wrapper = shallow(<Header {...props} />);
     expect(wrapper).toMatchSnapshot();
     delete global.window.config;
@@ -26,7 +26,7 @@ describe('Header', () => {
 
   it('should render development header', () => {
     delete global.window.config;
-    global.window.config = { ENVIRONMENT: "development" };
+    global.window.config = { ENVIRONMENT: 'development' };
     wrapper = shallow(<Header {...props} />);
     expect(wrapper).toMatchSnapshot();
     delete global.window.config;
@@ -34,7 +34,7 @@ describe('Header', () => {
 
   it('should render user acceptance header', () => {
     delete global.window.config;
-    global.window.config = { ENVIRONMENT: "user acceptance" };
+    global.window.config = { ENVIRONMENT: 'user acceptance' };
     wrapper = shallow(<Header {...props} />);
     expect(wrapper).toMatchSnapshot();
     delete global.window.config;

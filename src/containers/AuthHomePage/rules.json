@@ -1,0 +1,51 @@
+{
+    "component": [
+        {
+            "name": "gettingStarted",
+            "permissions": [
+                {
+                    "role": "agencyAdmin",
+                    "display": true
+                },
+                {
+                "role": "superUser",
+                "display": true
+                },
+                {
+                    "role": "user",
+                    "display": true
+                }
+            ]
+        },
+        {
+            "name": "projects",
+            "permissions": [
+                {
+                    "role": "agencyAdmin",
+                    "display": true
+                },
+                {
+                "role": "superUser",
+                "display": true
+                },
+                {
+                    "role": "user",
+                    "display": true
+                }
+            ]
+        },
+        {
+            "name": "admin",
+            "permissions": [
+                {
+                    "role": "agencyAdmin",
+                    "display": true
+                },
+                {
+                "role": "superUser",
+                "display": true
+                }
+            ]
+        }
+    ]
+}

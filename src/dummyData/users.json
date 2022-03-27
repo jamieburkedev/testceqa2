@@ -6,6 +6,7 @@
         "email": "jamie.burke@state.ca.gov",
         "phone": "916-111-3456",
         "isAuthenticated": true,
+        "isAgencyAdmin": false,
         "isSuperUser": true,
         "permissions": [
             {
@@ -22,13 +23,13 @@
         "lastName": "Renda",
         "email": "matthew.renda@state.ca.gov",
         "phone": "916-678-8753",
-        "isAuthenticated": "true",
-        "isSuperUser": "true",
+        "isAuthenticated": true,
+        "isSuperUser": true,
         "permissions": [
             {
                 "organization": {
                     "id": 1,
-                    "role": "admin"
+                    "role": "agencyAdmin"
                 }
             }
         ]

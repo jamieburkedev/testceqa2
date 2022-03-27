@@ -48,6 +48,16 @@ body {
   align-self: center;
 }
 
+.tile {
+  background-color: #c7f5c7;
+  color: #447766;
+}
+
+.tile:hover {
+  background-color: #447766;
+  color: #ffffff;
+}
+
 /* BUTTONS */
 .btn-custom-teal-outline,  .btn-custom-teal-outline:active {
   border-color: #298f45;
