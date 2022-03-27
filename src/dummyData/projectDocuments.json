@@ -1,0 +1,116 @@
+[
+    {
+        "id": 1,
+        "sch": 2019049166,
+        "title": "North McKay Tract Partially Revised and Recirculated DEIR",
+        "documents": [
+            {
+                "id": 1,
+                "type": {
+                    "id": 24,
+                    "shortName": "RIR"
+                },
+                "leadAgency": {
+                    "id": 1228,
+                    "name": "Humboldt County"
+                },
+                "author": {
+                    "id": 1,
+                    "name": "Tina Garg"
+                },
+                "title": "North McKay Tract Partially Revised and Recirculated DEIR",
+                "createdDate": "10/13/2021",
+                "submittedDate": "10/15/2021",
+                "receivedDate": "10/15/2021",
+                "publishedDate": "10/15/2021",
+                "status": {
+                    "description": "Published"
+                }
+            },
+            {
+                "id": 2,
+                "type": {
+                    "id:": 5,
+                    "shortName": "EIR"
+                },
+                "leadAgency": {
+                    "id": 1228,
+                    "name": "Humboldt County"
+                },
+                "author": {
+                    "id": 1,
+                    "name": "Tina Garg"
+                },
+                "title": "North McKay Ranch Subdivision Project",
+                "createdDate": "5/14/2020",
+                "submittedDate": "5/14/2020",
+                "receivedDate": "5/14/2020",
+                "publishedDate": "5/15/2020",
+                "status": {
+                    "description": "Published"
+                }
+            },
+            {
+                "id": 3,
+                "type": {
+                    "id:": 9,
+                    "shortName": "NOP"
+                },
+                "leadAgency": {
+                    "id": 1228,
+                    "name": "Humboldt County"
+                },
+                "author": {
+                    "id": 1,
+                    "name": "Tina Garg"
+                },
+                "title": "North McKay Tract General Plan Amendment, Zone Reclassification, Final Map Subdivision and Planned Development Permit",
+                "receivedDate": "4/29/2019",
+                "publishedDate": "4/29/2019",
+                "status": {
+                    "description": "Published"
+                }
+            },
+            {
+                "id": 4,
+                "type": {
+                    "id:": 9,
+                    "shortName": "NOP"
+                },
+                "leadAgency": {
+                    "id": 1228,
+                    "name": "Humboldt County"
+                },
+                "author": {
+                    "id": 1,
+                    "name": "Tina Garg"
+                },
+                "title": "North McKay Tract General Plan Amendment, Zone Reclassification, Final Map Subdivision and Planned Development Permit",
+                "createdDate": "5/13/2020",
+                "status": {
+                    "description": "Deleted"
+                }
+            },
+            {
+                "id": 5,
+                "type": {
+                    "id:": 16,
+                    "shortName": "FIS"
+                },
+                "leadAgency": {
+                    "id": 1228,
+                    "name": "Humboldt County"
+                },
+                "author": {
+                    "id": 2,
+                    "name": "Jamie Burke"
+                },
+                "title": "Dummy Document",
+                "createdDate": "10/20/2021",
+                "status": {
+                    "description": "Created"
+                }
+            }
+        ]
+    }
+]

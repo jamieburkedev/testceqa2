@@ -6,6 +6,15 @@ import jwt_decode from 'jwt-decode';
 import * as actions from './actions';
 import * as C from './constants';
 
+// Dummy data
+import dummyUsers from '../dummyData/users.json';
+// import dummyBroadcasts from '../dummyData/broadcasts.json';
+// import dummyOrganizations from '../dummyData/organizations.json';
+// import dummyMyProjects from '../dummyData/projects.json'
+// import dummyDocumentTypes from '../dummyData/documentTypes.json';
+// import dummyMyProjectDocuments from '../dummyData/projectDocuments.json';
+// import dummyDocument from '../dummyData/document.json'
+
 const { EXAMPLE_API, AUTHENTICATION_TYPES } = window.config;
 
 export function* getExampleData() {
@@ -44,6 +53,12 @@ export function* appMsalToken(input) {
   return accessToken;
 }
 
+export function* loginUser(input) {
+  const foundUser = dummyUsers.find((user) => user.email === input.payload);
+  sessionStorage.setItem('ceqa_auth', JSON.stringify(foundUser));
+  yield put(actions.getAuthSuccess(foundUser));
+}
+
 export function* initApp(input) {
   const { authenticationMode, msalConfig } = input.payload;
 
@@ -64,6 +79,13 @@ export function* initApp(input) {
       }
     }
   }
+
+  if (authenticationMode === AUTHENTICATION_TYPES.CUSTOM) {
+    const user = sessionStorage.getItem('ceqa_auth');
+    if (user) {
+      yield getAuth(JSON.parse(user));
+    }
+  }
 }
 
 export default function* exampleSaga() {
@@ -71,5 +93,6 @@ export default function* exampleSaga() {
     takeEvery(C.GET_EXAMPLE_DATA, withAsync(getExampleData)),
     takeEvery(C.INIT_APP, withAsync(initApp)),
     takeEvery(C.GET_AUTH, withAsync(getAuth)),
+    takeEvery(C.LOGIN_USER, withAsync(loginUser)),
   ]);
 }

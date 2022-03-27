@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "active": true,
+        "title": "Maintenance",
+        "body": "CEQA will be offline for routine maintenance on November 10, 2021 from 12:00pm to 1:00pm"
+    },
+    {
+        "id": 2,
+        "active": true,
+        "title": "Maintenance",
+        "body": "The SCH will be closed on December 25, 2021"
+    }
+]

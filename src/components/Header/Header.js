@@ -5,6 +5,8 @@ import { createStructuredSelector } from 'reselect';
 import T from 'prop-types';
 import * as selectors from '../../redux/selectors';
 import { HeaderRoutes } from '../../routes';
+import SignInButton from '../../utils/SignInButton';
+import SignOutButton from '../../utils/SignOutButton';
 
 const Header = (props) => {
   const {
@@ -90,6 +92,23 @@ const Header = (props) => {
               msal={MSAL}
             />
           ));
+    }
+
+    if (authenticationMode === AUTHENTICATION_TYPES.CUSTOM) {
+      return (
+        isAuthenticated
+          ? (
+            <div>
+              Welcome,
+              {' '}
+              {authSelector ? authSelector.givenName : null}
+              {' '}
+              {authSelector ? authSelector.surname : null}
+              {' '}
+              <SignOutButton />
+            </div>
+          )
+          : <SignInButton />);
     }
 
     return null;

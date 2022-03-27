@@ -5,6 +5,7 @@ import { MsalProvider } from '@azure/msal-react';
 import ErrorBoundary from './ErrorBoundary';
 import AppMsal from './components/AppMsal';
 import AppNoAuth from './components/AppNoAuth';
+import AppCustom from './components/AppCustom';
 
 const App = () => {
   const { AUTHENTICATION_METHOD, AUTHENTICATION_TYPES, MSAL } = window.config;
@@ -18,6 +19,12 @@ const App = () => {
             <AppMsal />
           </MsalProvider>
         </>
+      );
+    }
+
+    if (AUTHENTICATION_METHOD === AUTHENTICATION_TYPES.CUSTOM) {
+      return (
+        <AppCustom />
       );
     }
 

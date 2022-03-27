@@ -1,0 +1,86 @@
+[
+    {
+        "id": 1,
+        "title": "North McKay Tract Partially Revised and Recirculated DEIR",
+        "project": {
+            "id": 1,
+            "sch": 2019049166,
+            "title": "North McKay Tract Partially Revised and Recirculated DEIR"
+        },
+        "author": {
+            "id": 1,
+            "firstName": "Cliff",
+            "lastname": "Johnson"
+        },
+        "leadAgency": {
+            "id": 1228,
+            "name": "Humboldt County"
+        },
+        "documentType": {
+            "id": "??",
+            "name": "NOC",
+            "subId": "??",
+            "subName": "RIR"
+        },
+        "createdDate": "10/13/2021",
+        "submittedDate": "10/15/2021",
+        "receivedDate": "10/15/2021",
+        "publishedDate": "10/15/2021",
+        "status": {
+            "id": 255,
+            "name": "published"
+        },
+        "document description": "??",
+        "attachmentsCount": 4,
+        "contactsCount": 1,
+        "regionsCount": 2,
+        "countiesCount": 1,
+        "citiesCount": 1,
+        "localActionCounts": 4,
+        "projectIssuesCount": 28,
+        "reviewAgenciesCount": 19,
+        "developmentTypesCount": 0,
+        "internalNotesCount": 0,
+        "libraryCount": 0,
+        "lettersCount": 0
+    },
+    {
+        "id": 5,
+        "title": "Dummy Document",
+        "project": {
+            "id": 1,
+            "sch": 2019049166,
+            "title": "North McKay Tract Partially Revised and Recirculated DEIR"
+        },
+        "author": {
+            "id": 2,
+            "firstName": "Jamie",
+            "lastname": "Burke"
+        },
+        "leadAgency": {
+            "id": 1228,
+            "name": "Humboldt County"
+        },
+        "documentType": {
+            "id": 10,
+            "name": "NOC",
+            "subId": "??",
+            "subName": "FIS"
+        },
+        "createdDate": "10/13/2021",
+        "status": {
+            "id": 1,
+            "name": "Unsubmitted"
+        },
+        "document description": "??",
+        "attachmentsCount": 0,
+        "contactsCount": 0,
+        "regionsCount": 0,
+        "countiesCount": 0,
+        "citiesCount": 0,
+        "localActionCounts": 0,
+        "projectIssuesCount": 0,
+        "reviewAgenciesCount": 0,
+        "developmentTypesCount": 0
+    }
+]

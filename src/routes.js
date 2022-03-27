@@ -1,15 +1,14 @@
 import HomePage from 'containers/HomePage';
 import HelpPage from 'containers/HelpPage';
-import FormPage from 'containers/FormPage';
-import DataPage from 'containers/DataPage';
 import AuthHomePage from 'containers/AuthHomePage';
 import NotFoundPage from 'containers/NotFoundPage';
+import SignInPage from 'containers/SignInPage';
 
 export const HeaderRoutes = (auth) => {
   const routes = [];
   const authHomePage = {
     key: 'AuthHomePage',
-    name: 'Auth Home',
+    name: 'Home',
     path: '/home',
     icon: 'ca-gov-icon-home',
   };
@@ -21,13 +20,6 @@ export const HeaderRoutes = (auth) => {
     icon: 'ca-gov-icon-home',
   };
 
-  const formPage = {
-    key: 'form',
-    name: 'Form',
-    path: '/form',
-    icon: 'ca-gov-icon-pencil-edit',
-  };
-
   const helpPage = {
     key: 'help',
     name: 'Help',
@@ -35,23 +27,13 @@ export const HeaderRoutes = (auth) => {
     icon: 'ca-gov-icon-question-line',
   };
 
-  const dataPage = {
-    key: 'data',
-    name: 'Data',
-    path: '/data',
-    icon: 'ca-gov-icon-time',
-  };
-
   // This control which icons(s) a user sees.  Very helpful if developing an application which has roles.
   if (auth && auth.isAuthenticated) {
     routes.push(authHomePage);
+    routes.push(helpPage);
   } else {
     routes.push(homePage);
   }
-
-  routes.push(formPage);
-  routes.push(helpPage);
-  routes.push(dataPage);
 
   return routes;
 };
@@ -68,20 +50,20 @@ export const Routes = (auth) => {
     hidden: true,
   };
 
+  const signInPage = {
+    key: 'signIn',
+    name: 'Sign In',
+    exact: true,
+    path: '/sign-in',
+    component: SignInPage,
+    hidden: true,
+  };
+
   const authHomePage = {
     key: 'authHomePage',
     exact: true,
     path: '/home',
     component: AuthHomePage,
-    hidden: true,
-  };
-
-  const formPage = {
-    key: 'form',
-    name: 'Form',
-    exact: true,
-    path: '/form',
-    component: FormPage,
     hidden: true,
   };
 
@@ -91,15 +73,6 @@ export const Routes = (auth) => {
     exact: true,
     path: '/help',
     component: HelpPage,
-    hidden: true,
-  };
-
-  const dataPage = {
-    key: 'data',
-    name: 'Data',
-    exact: true,
-    path: '/data',
-    component: DataPage,
     hidden: true,
   };
 
@@ -114,13 +87,12 @@ export const Routes = (auth) => {
   // This control which pages a user has accsss to.  Very helpful if developing an application which has roles.
   if (auth && auth.isAuthenticated) {
     routes.push(authHomePage);
+    routes.push(helpPage);
   } else {
     routes.push(homePage);
+    routes.push(signInPage);
   }
 
-  routes.push(formPage);
-  routes.push(helpPage);
-  routes.push(dataPage);
   routes.push(notFoundPage);
 
   return routes;

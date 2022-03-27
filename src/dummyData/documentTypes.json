@@ -1,0 +1,143 @@
+[
+    {
+        "value": "nod",
+        "label": "NOD - Notice of Determination",
+        "types": [
+            {
+                "value": "nde",
+                "label": "Notice of Decision (NDE)"
+            }
+        ]
+    },
+    {
+        "value": "noe",
+        "label": "NOE - Notice of Exemption",
+        "types": []
+    },
+    {
+        "value": "noc",
+        "label": "NOC - Notice of Completion",
+        "types": [
+            {
+                "value": "4",
+                "label": "Mitigated Negative Declaration (MND)"
+            },
+            {
+                "value": "5",
+                "label": "Draft EIR (EIR)"
+            },
+            {
+                "value": "6",
+                "label": "Supplemental EIR (SIR)"
+            },
+            {
+                "value": "7",
+                "label": "Subsequent EIR (SBE)"
+            },
+            {
+                "value": "8",
+                "label": "Final Document (FIN)"
+            },
+            {
+                "value": "9",
+                "label": "Notice of Preparation (NOP)"
+            },
+            {
+                "value": "11",
+                "label": "Addendum (ADM)"
+            },
+            {
+                "value": "12",
+                "label": "Tribal Notice of Decision (BIA)"
+            },
+            {
+                "value": "13",
+                "label": "Early Consultation (CON)"
+            },
+            {
+                "value": "14",
+                "label": "Environmental Assessment (EA )"
+            },
+            {
+                "value": "15",
+                "label": "Draft EIS (EIS)"
+            },
+            {
+                "value": "16",
+                "label": "Final Environmental Statement (FIS)"
+            },
+            {
+                "value": "17",
+                "label": "FONSI - Findings of No Significant Impact (FON)"
+            },
+            {
+                "value": "18",
+                "label": "Federal Other Document (FOT)"
+            },
+            {
+                "value": "19",
+                "label": "Information Only (FYI)"
+            },
+            {
+                "value": "20",
+                "label": "Joint Document (JD )"
+            },
+            {
+                "value": "21",
+                "label": "Master Environmental Assessment (MEA)"
+            },
+            {
+                "value": "22",
+                "label": "Notice of Intent (NOI)"
+            },
+            {
+                "value": "23",
+                "label": "Other Document (OTH)"
+            },
+            {
+                "value": "24",
+                "label": "Revised Environmental Impact Rep (RIR)"
+            },
+            {
+                "value": "25",
+                "label": "SEA - Supplemental EIR (SEA)"
+            },
+            {
+                "value": "26",
+                "label": "Revised/Supplemental EIS (SIS)"
+            },
+            {
+                "value": "27",
+                "label": "Tribal Environmental Evaluation (TRI)"
+            },
+            {
+                "value": "28",
+                "label": "Functional Equivalent Document (FED)"
+            },
+            {
+                "value": "29",
+                "label": "Sustainable Communities Environmental Assessment (SCA)"
+            },
+            {
+                "value": "30",
+                "label": "Request for Advanced Notification (RAN)"
+            },
+            {
+                "value": "31",
+                "label": "Bureau of Indian Affairs Notice of Land Acquisition (BLA)"
+            },
+            {
+                "value": "32",
+                "label": "Response to Comments (RC )"
+            },
+            {
+                "value": "33",
+                "label": "Record of Decision (ROD)"
+            },
+            {
+                "value": "34",
+                "label": "Revised (REV)"
+            }
+        ]
+    }
+]
