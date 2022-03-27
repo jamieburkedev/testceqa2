@@ -9,7 +9,8 @@ import { BrowserRouter as Router } from 'react-router-dom';
 
 // import 'bootstrap/dist/css/bootstrap.min.css';
 import 'state-template/dist/style/core/css/cagov.core.min.css';
-import 'state-template/dist/style/core/css/colorscheme-oceanside.min.css';
+// import 'state-template/dist/style/core/css/colorscheme-oceanside.min.css';
+import 'state-template/dist/style/core/css/colorscheme-sierra.min.css';
 import 'style/style.scss';
 import App from 'containers/App';
 import reducer from 'redux/reducer';
