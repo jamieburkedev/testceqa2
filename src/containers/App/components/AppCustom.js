@@ -6,6 +6,7 @@ import { connect } from 'react-redux';
 import { createStructuredSelector } from 'reselect';
 import * as selectors from 'redux/selectors';
 import * as actions from 'redux/actions';
+import { useHistory } from 'react-router-dom';
 import { Routes } from '../../../routes';
 
 const AppCustom = (props) => {
@@ -13,7 +14,34 @@ const AppCustom = (props) => {
     authSelector, initApp, getAuthDispatch,
   } = props;
 
-  const { AUTHENTICATION_METHOD, AUTHENTICATION_TYPES, FOOTER_LINKS, CONTACT_LINK } = window.config;
+  const { AUTHENTICATION_METHOD, AUTHENTICATION_TYPES, FOOTER_LINKS, CONTACT_LINK, AUTH_PAGES } = window.config;
+
+  const CustomRouting = () => {
+    const auth = JSON.parse(sessionStorage.getItem('ceqa_auth'));
+    const history = useHistory();
+    let authLocation = null;
+    let notFound = true;
+
+    if (auth && auth.isAuthenticated) {
+      if (AUTH_PAGES.find((page) => page === history.location.pathname)) {
+        notFound = false;
+      }
+
+      if (notFound) {
+        authLocation = '/not-found';
+      } else {
+        authLocation = history.location.pathname;
+      }
+
+      return (
+        <Routing routes={Routes(authSelector)} redirect={authLocation} />
+      );
+    }
+
+    return (
+      <Routing routes={Routes(authSelector)} redirect={'/not-found'} />
+    );
+  };
 
   useEffect(() => {
     if (!authSelector) {
@@ -31,7 +59,7 @@ const AppCustom = (props) => {
         authenticationMode={AUTHENTICATION_METHOD}
         isAuthenticated={authSelector.isAuthenticated}
       />
-      <Routing routes={Routes(authSelector)} redirect={authSelector.isAuthenticated ? '/home' : '/'} />
+      <CustomRouting />
       <Footer footerLinks={FOOTER_LINKS} contactLink={CONTACT_LINK} />
     </>
   );

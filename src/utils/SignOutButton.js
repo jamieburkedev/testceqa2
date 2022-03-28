@@ -1,5 +1,5 @@
 import React from 'react';
-import { withRouter } from 'react-router-dom';
+import { withRouter, useHistory } from 'react-router-dom';
 import { connect } from 'react-redux';
 import T from 'prop-types';
 import * as actions from 'redux/actions';
@@ -10,8 +10,11 @@ export const SignOutButton = (props) => {
     logout,
   } = props;
 
+  const history = useHistory();
+
   const signOut = () => {
     sessionStorage.removeItem('ceqa_auth');
+    history.push('/');
     logout();
   };
 

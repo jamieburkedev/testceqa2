@@ -8,6 +8,9 @@
         "isAuthenticated": true,
         "isAgencyAdmin": false,
         "isSuperUser": true,
+        "role" : [
+            "test"
+        ],
         "permissions": [
             {
                 "organization": {

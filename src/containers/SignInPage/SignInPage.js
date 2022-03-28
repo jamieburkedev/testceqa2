@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { getFormValues, isValid } from 'redux-form';
-import { withRouter } from 'react-router-dom';
+import { withRouter, useHistory } from 'react-router-dom';
 import { connect } from 'react-redux';
 import { createStructuredSelector } from 'reselect';
 import T from 'prop-types';
@@ -19,12 +19,16 @@ const SignInPage = (props) => {
     authSelector,
   } = props;
 
+  const history = useHistory();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   const signIn = () => {
-    loginUserDispatch(formValues.email);
+    const { email } = formValues;
+
+    loginUserDispatch({ email, history });
   };
 
   const displayLoginError = () => {

@@ -30,7 +30,7 @@ export const AuthHomePageContent = (props) => {
             <LandingCard
               icon={TouchAppSharp}
               title={'Getting Started'}
-              url={'/'}
+              url={'/home'}
               description={'The comprehensive documentation will guide you through the process.'}
             />
           )}
@@ -38,7 +38,7 @@ export const AuthHomePageContent = (props) => {
             <LandingCard
               icon={LibraryBooksSharp}
               title={'Documents'}
-              url={'/'}
+              url={'/home'}
               description={'This list contains all the document you have created.'}
             />
           )}
@@ -46,7 +46,7 @@ export const AuthHomePageContent = (props) => {
             <LandingCard
               icon={SettingsSharp}
               title={'Admin'}
-              url={'/'}
+              url={'/home'}
               description={'Manage access or view submitted documents.'}
             />
           )}

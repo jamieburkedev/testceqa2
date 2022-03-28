@@ -54,8 +54,9 @@ export function* appMsalToken(input) {
 }
 
 export function* loginUser(input) {
-  const foundUser = dummyUsers.find((user) => user.email === input.payload);
+  const foundUser = dummyUsers.find((user) => user.email === input.payload.email);
   sessionStorage.setItem('ceqa_auth', JSON.stringify(foundUser));
+  input.payload.history.push('/home');
   yield put(actions.getAuthSuccess(foundUser));
 }
 
