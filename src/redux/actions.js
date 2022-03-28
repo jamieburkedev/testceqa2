@@ -8,6 +8,9 @@ export const getExampleDataSuccess = createAction(C.GET_EXAMPLE_DATA_SUCCESS);
 export const getAuth = createAction(C.GET_AUTH);
 export const getAuthSuccess = createAction(C.GET_AUTH_SUCCESS);
 
+export const getBroadcasts = createAction(C.GET_BROADCASTS);
+export const getBroadcastsSuccess = createAction(C.GET_BROADCASTS_SUCCESS);
+
 export const loginUser = createAction(C.LOGIN_USER);
 export const logoutUser = createAction(C.LOGOUT_USER);
 

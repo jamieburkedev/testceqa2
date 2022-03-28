@@ -5,6 +5,7 @@ export const selectExampleData = (state) => selectDomain(state).exampleData;
 export const selectLastFetched = (state) => selectDomain(state).lastFetched;
 export const selectAuth = (state) => selectDomain(state).auth;
 export const selectGetAuth = (state) => selectDomain(state).getAuth;
+export const selectBroadcasts = (state) => selectDomain(state).broadcasts;
 
 export const getExampleData = () => createSelector(
   selectExampleData,
@@ -19,4 +20,9 @@ export const getLastFetched = () => createSelector(
 export const getAuth = () => createSelector(
   selectAuth,
   (auth) => auth,
+);
+
+export const getBroadcasts = () => createSelector(
+  selectBroadcasts,
+  (broadcasts) => broadcasts,
 );

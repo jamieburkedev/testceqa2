@@ -8,7 +8,7 @@ import * as C from './constants';
 
 // Dummy data
 import dummyUsers from '../dummyData/users.json';
-// import dummyBroadcasts from '../dummyData/broadcasts.json';
+import dummyBroadcasts from '../dummyData/broadcasts.json';
 // import dummyOrganizations from '../dummyData/organizations.json';
 // import dummyMyProjects from '../dummyData/projects.json'
 // import dummyDocumentTypes from '../dummyData/documentTypes.json';
@@ -29,6 +29,16 @@ export function* getExampleData() {
 
 export function* getAuth(input) {
   yield put(actions.getAuthSuccess(input));
+}
+
+const dummyGetBroadcastAPI = () => {
+  const broadcasts = dummyBroadcasts;
+
+  return broadcasts;
+};
+
+export function* getBroadcasts() {
+  yield put(actions.getBroadcastsSuccess(dummyGetBroadcastAPI()));
 }
 
 export function* appMsalToken(input) {
@@ -94,6 +104,7 @@ export default function* exampleSaga() {
     takeEvery(C.GET_EXAMPLE_DATA, withAsync(getExampleData)),
     takeEvery(C.INIT_APP, withAsync(initApp)),
     takeEvery(C.GET_AUTH, withAsync(getAuth)),
+    takeEvery(C.GET_BROADCASTS, withAsync(getBroadcasts)),
     takeEvery(C.LOGIN_USER, withAsync(loginUser)),
   ]);
 }

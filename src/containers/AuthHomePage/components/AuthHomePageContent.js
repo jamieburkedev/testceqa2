@@ -4,27 +4,48 @@ import { withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
 import { createStructuredSelector } from 'reselect';
 import * as selectors from 'redux/selectors';
+import * as actions from 'redux/actions';
 import T from 'prop-types';
 import { SettingsSharp, TouchAppSharp, LibraryBooksSharp } from '@material-ui/icons';
 import { headerPadding } from '../../../utils/environment';
 import LandingCard from './LandingCard';
+import Broadcasts from './Broadcasts';
 import rules from '../rules.json';
 import { calculateRole, showComponent } from '../../../utils/rendering';
 
 export const AuthHomePageContent = (props) => {
   const {
     authSelector,
+    broadcastsSelector,
+    broadcastsDispatch,
   } = props;
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    broadcastsDispatch();
+    window.scrollTo(0, 0);
+  }, [broadcastsDispatch]);
+
+  function getBroadcasts() {
+    const array = [];
+    if (broadcastsSelector) {
+      broadcastsSelector.forEach((broadcast) => {
+        if (sessionStorage.getItem(`broadcast_${broadcast.id}`) !== 'acknowledged') {
+          array.push(<Broadcasts key={broadcast.id} broadcast={broadcast} />);
+        }
+      });
+      return array;
+    }
+    return null;
+  }
+
   return (
     <div className={headerPadding()}>
       <Page>
-        {/* <h1 style={{ paddingTop: '10px', textAlign: 'center' }}>Authenticated HomePage</h1>
-        {diplayUserInfo()} */}
+        {getBroadcasts()}
         <div>
           {showComponent('gettingStarted', rules, calculateRole(authSelector)) && (
             <LandingCard
@@ -58,16 +79,24 @@ export const AuthHomePageContent = (props) => {
 
 AuthHomePageContent.propTypes = {
   authSelector: T.object,
+  broadcastsSelector: T.array,
+  broadcastsDispatch: T.func.isRequired,
 };
 
 AuthHomePageContent.defaultProps = {
   authSelector: null,
+  broadcastsSelector: [],
 };
 
 export const mapStateToProps = createStructuredSelector({
   authSelector: selectors.getAuth(),
+  broadcastsSelector: selectors.getBroadcasts(),
+});
+
+export const mapDispatchToProps = (dispatch) => ({
+  broadcastsDispatch: () => dispatch(actions.getBroadcasts()),
 });
 
 const usingRouter = withRouter(AuthHomePageContent);
-const usingRedux = connect(mapStateToProps, null)(usingRouter);
+const usingRedux = connect(mapStateToProps, mapDispatchToProps)(usingRouter);
 export default usingRedux;
