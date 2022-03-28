@@ -20,6 +20,20 @@ export const HeaderRoutes = (auth) => {
     icon: 'ca-gov-icon-home',
   };
 
+  const documents = {
+    key: 'documents',
+    name: 'Documents',
+    path: '/',
+    icon: 'ca-gov-icon-file',
+  };
+
+  const administration = {
+    key: 'admin',
+    name: 'Admin',
+    path: '/',
+    icon: 'ca-gov-icon-gear',
+  };
+
   const helpPage = {
     key: 'help',
     name: 'Help',
@@ -30,6 +44,10 @@ export const HeaderRoutes = (auth) => {
   // This control which icons(s) a user sees.  Very helpful if developing an application which has roles.
   if (auth && auth.isAuthenticated) {
     routes.push(authHomePage);
+    routes.push(documents);
+    if (auth.isSuperUser || auth.isAgencyAdmin) {
+      routes.push(administration);
+    }
     routes.push(helpPage);
   } else {
     routes.push(homePage);

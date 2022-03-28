@@ -21,7 +21,7 @@ const HelpPage = () => {
         </ul>
       </Page>
     </div>
-  )
+  );
 };
 
 export default HelpPage;
