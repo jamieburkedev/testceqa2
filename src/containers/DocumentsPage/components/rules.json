@@ -1,0 +1,13 @@
+{
+    "component": [
+        {
+            "name": "userIntro",
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true
+                }
+            ]
+        }
+    ]
+}

@@ -13,7 +13,7 @@ import dummyBroadcasts from '../dummyData/broadcasts.json';
 // import dummyMyProjects from '../dummyData/projects.json'
 // import dummyDocumentTypes from '../dummyData/documentTypes.json';
 // import dummyMyProjectDocuments from '../dummyData/projectDocuments.json';
-// import dummyDocument from '../dummyData/document.json'
+import dummyDocuments from '../dummyData/documents.json';
 
 const { EXAMPLE_API, AUTHENTICATION_TYPES } = window.config;
 
@@ -39,6 +39,44 @@ const dummyGetBroadcastAPI = () => {
 
 export function* getBroadcasts() {
   yield put(actions.getBroadcastsSuccess(dummyGetBroadcastAPI()));
+}
+
+const dummyGetMyDocumentsAPI = (input) => {
+  const myDocuments = [];
+
+  dummyDocuments.forEach((doc) => {
+    if (input.authSelector) {
+      if (doc.id === input.authSelector.id) {
+        myDocuments.push(doc);
+      }
+    } else {
+      if (input.search.criteria === '') {
+        if (doc.id === input.id) {
+          myDocuments.push(doc);
+        }
+      }
+
+      const searchParams = input.search.criteria.split('=');
+      // console.log(searchParams[0], searchParams[1]);
+
+      if (searchParams[0] === 'schNumber') {
+        if (doc.project.sch === Number(searchParams[1])) {
+          myDocuments.push(doc);
+        }
+      } else
+      if (searchParams[0] === 'projectNumber') {
+        if (doc.project.id === Number(searchParams[1])) {
+          myDocuments.push(doc);
+        }
+      }
+    }
+  });
+
+  return myDocuments;
+};
+
+export function* getMyDocuments(input) {
+  yield put(actions.getMyDocumentsSuccess(dummyGetMyDocumentsAPI(input.payload)));
 }
 
 export function* appMsalToken(input) {
@@ -107,6 +145,7 @@ export default function* exampleSaga() {
     takeEvery(C.INIT_APP, withAsync(initApp)),
     takeEvery(C.GET_AUTH, withAsync(getAuth)),
     takeEvery(C.GET_BROADCASTS, withAsync(getBroadcasts)),
+    takeEvery(C.GET_MY_DOCUMENTS, withAsync(getMyDocuments)),
     takeEvery(C.LOGIN_USER, withAsync(loginUser)),
   ]);
 }

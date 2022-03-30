@@ -11,6 +11,9 @@ export const getAuthSuccess = createAction(C.GET_AUTH_SUCCESS);
 export const getBroadcasts = createAction(C.GET_BROADCASTS);
 export const getBroadcastsSuccess = createAction(C.GET_BROADCASTS_SUCCESS);
 
+export const getMyDocuments = createAction(C.GET_MY_DOCUMENTS);
+export const getMyDocumentsSuccess = createAction(C.GET_MY_DOCUMENTS_SUCCESS);
+
 export const loginUser = createAction(C.LOGIN_USER);
 export const logoutUser = createAction(C.LOGOUT_USER);
 

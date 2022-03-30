@@ -7,6 +7,7 @@ export const initialState = {
   lastFetched: null,
   auth: {},
   broadcasts: [],
+  myDocuments: null,
 };
 
 const getExampleDataSuccess = (state, action) => ({
@@ -25,8 +26,14 @@ const getBroadcastsSuccess = (state, action) => ({
   broadcasts: action.payload,
 });
 
+const getMyDocumentsSuccess = (state, action) => ({
+  ...state,
+  myDocuments: action.payload,
+});
+
 export default handleActions({
   [C.GET_EXAMPLE_DATA_SUCCESS]: getExampleDataSuccess,
   [C.GET_AUTH_SUCCESS]: getAuthSuccess,
   [C.GET_BROADCASTS_SUCCESS]: getBroadcastsSuccess,
+  [C.GET_MY_DOCUMENTS_SUCCESS]: getMyDocumentsSuccess,
 }, initialState);

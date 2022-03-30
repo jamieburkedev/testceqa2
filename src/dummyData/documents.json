@@ -9,8 +9,8 @@
         },
         "author": {
             "id": 1,
-            "firstName": "Cliff",
-            "lastname": "Johnson"
+            "firstName": "Jamie",
+            "lastname": "Burke"
         },
         "leadAgency": {
             "id": 1228,
@@ -28,9 +28,9 @@
         "publishedDate": "10/15/2021",
         "status": {
             "id": 255,
-            "name": "published"
+            "name": "Published"
         },
-        "document description": "??",
+        "document description": "The document description",
         "attachmentsCount": 4,
         "contactsCount": 1,
         "regionsCount": 2,
@@ -46,10 +46,11 @@
     },
     {
         "id": 5,
+        "sch": null,
         "title": "Dummy Document",
         "project": {
-            "id": 1,
-            "sch": 2019049166,
+            "id": 2,
+            "sch": 2019049167,
             "title": "North McKay Tract Partially Revised and Recirculated DEIR"
         },
         "author": {

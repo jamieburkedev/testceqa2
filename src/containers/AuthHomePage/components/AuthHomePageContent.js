@@ -59,7 +59,7 @@ export const AuthHomePageContent = (props) => {
             <LandingCard
               icon={LibraryBooksSharp}
               title={'Documents'}
-              url={'/home'}
+              url={'/documents'}
               description={'This list contains all the document you have created.'}
             />
           )}

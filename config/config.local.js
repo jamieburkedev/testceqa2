@@ -38,7 +38,7 @@ window.config = {
     '/', '/form', '/help', '/data',
   ],
   AUTH_PAGES: [
-    '/home', '/form', '/help', '/data',
+    '/home', '/form', '/help', '/data', '/documents',
   ],
   MSAL: {
     // The client id of the application.  The id is located the "app registration".

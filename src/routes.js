@@ -3,6 +3,7 @@ import HelpPage from 'containers/HelpPage';
 import AuthHomePage from 'containers/AuthHomePage';
 import NotFoundPage from 'containers/NotFoundPage';
 import SignInPage from 'containers/SignInPage';
+import DocumentsPage from 'containers/DocumentsPage';
 
 export const HeaderRoutes = (auth) => {
   const routes = [];
@@ -23,7 +24,7 @@ export const HeaderRoutes = (auth) => {
   const documents = {
     key: 'documents',
     name: 'Documents',
-    path: '/',
+    path: '/documents',
     icon: 'ca-gov-icon-file',
   };
 
@@ -85,6 +86,15 @@ export const Routes = (auth) => {
     hidden: true,
   };
 
+  const documentsPage = {
+    key: 'documents',
+    name: 'Documents',
+    exact: true,
+    path: '/documents',
+    component: DocumentsPage,
+    hidden: true,
+  };
+
   const helpPage = {
     key: 'help',
     name: 'Help',
@@ -106,6 +116,7 @@ export const Routes = (auth) => {
   if (auth && auth.isAuthenticated) {
     routes.push(authHomePage);
     routes.push(helpPage);
+    routes.push(documentsPage);
   } else {
     routes.push(homePage);
     routes.push(signInPage);
