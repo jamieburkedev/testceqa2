@@ -176,7 +176,7 @@ const DocumentsPageContent = (props) => {
               className={'btn-lg btn-custom-teal-outline'}
               iconProps={{ name: 'plus-line' }}
               text={'Create Document'}
-              to={'/documents/new-document'}
+              to={'/documents/create'}
             />
           </div>
           <SearchPanel

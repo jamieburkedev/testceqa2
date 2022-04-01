@@ -7,6 +7,9 @@ export const selectAuth = (state) => selectDomain(state).auth;
 export const selectGetAuth = (state) => selectDomain(state).getAuth;
 export const selectBroadcasts = (state) => selectDomain(state).broadcasts;
 export const selectMyDocuments = (state) => selectDomain(state).myDocuments;
+export const selectDocumentTypes = (state) => selectDomain(state).documentTypes;
+export const selectOrganizations = (state) => selectDomain(state).organizations;
+export const selectProjects = (state) => selectDomain(state).projects;
 
 export const getExampleData = () => createSelector(
   selectExampleData,
@@ -31,4 +34,19 @@ export const getBroadcasts = () => createSelector(
 export const getMyDocuments = () => createSelector(
   selectMyDocuments,
   (myDocuments) => myDocuments,
+);
+
+export const getDocumentTypes = () => createSelector(
+  selectDocumentTypes,
+  (documentTypes) => documentTypes,
+);
+
+export const getOrganizations = () => createSelector(
+  selectOrganizations,
+  (organizations) => organizations,
+);
+
+export const getProjects = () => createSelector(
+  selectProjects,
+  (projects) => projects,
 );

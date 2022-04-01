@@ -1,0 +1,59 @@
+{
+    "component": [
+        {
+            "name": "projectSelector",
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true,
+                    "disabled": true
+                },
+                {
+                    "role": "superUser",
+                    "display": true,
+                    "disabled": false
+                }
+            ]
+        },
+        {
+            "name": "receivedDate",
+            "permissions": [
+                {
+                    "role": "superUser",
+                    "display": true,
+                    "disabled": true
+                }
+            ]
+        },
+        {
+            "name": "presentLandUse",
+            "documentTypes": [
+                "noc"
+            ],
+            "permissions": [
+                {
+                    "role": "superUser",
+                    "display": true,
+                    "disabled": false
+                },
+                {
+                    "role": "superUser",
+                    "display": true,
+                    "disabled": false
+                }
+            ]
+        },
+        {
+            "name": "disclaimerNOD",
+            "documentTypes": [
+                "nod"
+            ],
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true
+                }
+            ]
+        }
+    ]
+}

@@ -9,9 +9,9 @@ import * as C from './constants';
 // Dummy data
 import dummyUsers from '../dummyData/users.json';
 import dummyBroadcasts from '../dummyData/broadcasts.json';
-// import dummyOrganizations from '../dummyData/organizations.json';
-// import dummyMyProjects from '../dummyData/projects.json'
-// import dummyDocumentTypes from '../dummyData/documentTypes.json';
+import dummyOrganizations from '../dummyData/organizations.json';
+import dummyProjects from '../dummyData/projects.json';
+import dummyDocumentTypes from '../dummyData/documentTypes.json';
 // import dummyMyProjectDocuments from '../dummyData/projectDocuments.json';
 import dummyDocuments from '../dummyData/documents.json';
 
@@ -101,6 +101,16 @@ export function* appMsalToken(input) {
   return accessToken;
 }
 
+const dummyGetDocumentTypesAPI = () => {
+  const documentTypes = dummyDocumentTypes;
+
+  return documentTypes;
+};
+
+export function* getDocumentTypes() {
+  yield put(actions.getDocumentTypesSuccess(dummyGetDocumentTypesAPI()));
+}
+
 export function* loginUser(input) {
   const foundUser = dummyUsers.find((user) => user.email === input.payload.email);
   if (foundUser) {
@@ -108,6 +118,39 @@ export function* loginUser(input) {
     input.payload.history.push('/home');
   }
   yield put(actions.getAuthSuccess(foundUser));
+}
+
+const dummyGetOrganizationsAPI = () => {
+  const organizations = dummyOrganizations;
+  return organizations;
+};
+
+export function* getOrganizations(input) {
+  yield put(actions.getOrganizationsSuccess(dummyGetOrganizationsAPI(input)));
+}
+
+const dummyGetProjectsAPI = (parameters) => {
+  const projects = dummyProjects;
+  let selectedProjects = [];
+
+  if (parameters && parameters.length > 0) {
+    parameters.forEach((param) => {
+      if (param.sch) {
+        const project = dummyProjects.find((x) => Number(x.sch) === Number(param.sch));
+        if (project) {
+          selectedProjects.push(project);
+        }
+      }
+    });
+  } else {
+    selectedProjects = projects;
+  }
+
+  return selectedProjects;
+};
+
+export function* getProjects(input) {
+  yield put(actions.getProjectsSuccess(dummyGetProjectsAPI(input.payload)));
 }
 
 export function* initApp(input) {
@@ -136,6 +179,8 @@ export function* initApp(input) {
     if (user) {
       yield getAuth(JSON.parse(user));
     }
+    yield getOrganizations();
+    yield getDocumentTypes();
   }
 }
 
@@ -147,5 +192,8 @@ export default function* exampleSaga() {
     takeEvery(C.GET_BROADCASTS, withAsync(getBroadcasts)),
     takeEvery(C.GET_MY_DOCUMENTS, withAsync(getMyDocuments)),
     takeEvery(C.LOGIN_USER, withAsync(loginUser)),
+    takeEvery(C.GET_DOCUMENT_TYPES, withAsync(getDocumentTypes)),
+    takeEvery(C.GET_ORGANIZATIONS, withAsync(getOrganizations)),
+    takeEvery(C.GET_PROJECTS, withAsync(getProjects)),
   ]);
 }

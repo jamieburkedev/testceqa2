@@ -26,3 +26,12 @@ export const setAccessToken = createAction(C.SET_ACCESS_TOKEN);
 
 export const getUserProfilePicture = createAction(C.GET_USER_PROFILE_PICTURE);
 export const getUserProfilePictureSuccess = createAction(C.GET_USER_PROFILE_PICTURE_SUCCESS);
+
+export const getDocumentTypes = createAction(C.GET_DOCUMENT_TYPES);
+export const getDocumentTypesSuccess = createAction(C.GET_DOCUMENT_TYPES_SUCCESS);
+
+export const getOrganizations = createAction(C.GET_ORGANIZATIONS);
+export const getOrganizationsSuccess = createAction(C.GET_ORGANIZATIONS_SUCCESS);
+
+export const getProjects = createAction(C.GET_PROJECTS);
+export const getProjectsSuccess = createAction(C.GET_PROJECTS_SUCCESS);

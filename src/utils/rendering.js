@@ -17,23 +17,19 @@ const showComponent = (name, rules, role, documentTypes) => {
   let shouldRender = false;
 
   if (component !== undefined) {
-    if (role === 'superUser') {
-      shouldRender = true;
-    } else {
-      const foundRole = component.permissions.find((x) => x.role === role);
-      if (foundRole) {
-        if (foundRole.display) {
-          if (documentTypes && documentTypes.length > 0) {
-            if (documentTypes && component.documentTypes) {
-              documentTypes.forEach((type) => {
-                if (component.documentTypes.find((x) => x === type)) {
-                  shouldRender = true;
-                }
-              });
-            }
-          } else {
-            shouldRender = true;
+    const foundRole = component.permissions.find((x) => x.role === role);
+    if (foundRole) {
+      if (foundRole.display) {
+        if (documentTypes && documentTypes.length > 0) {
+          if (documentTypes && component.documentTypes) {
+            documentTypes.forEach((type) => {
+              if (component.documentTypes.find((x) => x === type)) {
+                shouldRender = true;
+              }
+            });
           }
+        } else {
+          shouldRender = true;
         }
       }
     }
