@@ -106,7 +106,7 @@ const DocumentsPageContent = (props) => {
   };
 
   const clickRow = (e, row) => {
-    history.push({ pathname: '/projects/documents', row, pageLocation });
+    history.push({ pathname: `/documents/details/${row.project.id}/${row.id}`, row, pageLocation });
   };
 
   const renderTable = () => {

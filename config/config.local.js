@@ -38,7 +38,7 @@ window.config = {
     '/', '/form', '/help', '/data',
   ],
   AUTH_PAGES: [
-    '/home', '/form', '/help', '/data', '/documents', '/documents/create',
+    '/home', '/form', '/help', '/data', '/documents', '/documents/create', '/documents/details',
   ],
   MSAL: {
     // The client id of the application.  The id is located the "app registration".
@@ -79,4 +79,18 @@ window.config = {
     'https://ca.gov/Lookups.Read',
     'https://ca.gov/Requests.Create',
   ],
+  DOCUMENT_STATUS: {
+    UNSUBMITTED: 1,
+    SUBMITTED: 2,
+    RECEIVED: 3,
+    RECALL_REQUESTED: 4,
+    ARCHIVED: 5,
+    DELETED: 6,
+    PUBLISHED: 255,
+  },
+  DOCUMENT_TYPE: {
+    NOD: 1,
+    NOE: 2,
+    NOC: 10,
+  },
 };

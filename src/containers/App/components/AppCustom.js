@@ -23,6 +23,20 @@ const AppCustom = (props) => {
     let notFound = true;
 
     if (auth && auth.isAuthenticated) {
+      // We don't know which project and document is being shown
+      if (history.location.pathname.includes('/documents/details')) {
+        const numberOfSlash = (history.location.pathname.match(/\//g) || []).length;
+        const lastCharacter = history.location.pathname.slice(-1);
+
+        // Verify the user didn't add any extra parameters
+        if (numberOfSlash === 4) {
+          notFound = false;
+        } else if (numberOfSlash === 5) {
+          if (lastCharacter === '/') {
+            notFound = false;
+          }
+        }
+      } else
       if (AUTH_PAGES.find((page) => page === history.location.pathname)) {
         notFound = false;
       }

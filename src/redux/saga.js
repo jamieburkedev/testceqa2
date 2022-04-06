@@ -3,6 +3,7 @@ import {
 } from 'redux-saga/effects';
 import { withAsync, api, azureAuth2 } from 'state-template';
 import jwt_decode from 'jwt-decode';
+import { callMsGraphPicture } from 'state-template/dist/utils/azureAuth2';
 import * as actions from './actions';
 import * as C from './constants';
 
@@ -77,6 +78,22 @@ const dummyGetMyDocumentsAPI = (input) => {
 
 export function* getMyDocuments(input) {
   yield put(actions.getMyDocumentsSuccess(dummyGetMyDocumentsAPI(input.payload)));
+}
+
+const dummyGetDocumentAPI = (input) => {
+  const foundProject = dummyDocuments.find((x) => x.project.id === Number(input.project));
+
+  if (foundProject) {
+    if (foundProject.id === Number(input.document)) {
+      return foundProject;
+    }
+  }
+
+  return null;
+};
+
+export function* getDocument(input) {
+  yield put(actions.getDocumentSuccess(dummyGetDocumentAPI(input.payload)));
 }
 
 export function* appMsalToken(input) {
@@ -195,5 +212,6 @@ export default function* exampleSaga() {
     takeEvery(C.GET_DOCUMENT_TYPES, withAsync(getDocumentTypes)),
     takeEvery(C.GET_ORGANIZATIONS, withAsync(getOrganizations)),
     takeEvery(C.GET_PROJECTS, withAsync(getProjects)),
+    takeEvery(C.GET_DOCUMENT, withAsync(getDocument)),
   ]);
 }

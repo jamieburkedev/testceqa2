@@ -5,6 +5,7 @@ import NotFoundPage from 'containers/NotFoundPage';
 import SignInPage from 'containers/SignInPage';
 import DocumentsPage from 'containers/DocumentsPage';
 import CreateDocumentPage from 'containers/CreateDocumentPage';
+import DocumentDetailsPage from 'containers/DocumentDetailsPage';
 
 export const HeaderRoutes = (auth) => {
   const routes = [];
@@ -105,6 +106,15 @@ export const Routes = (auth) => {
     hidden: true,
   };
 
+  const documentDetailsPage = {
+    key: 'createDocuments',
+    name: 'Dreate Documents',
+    // exact: true,
+    path: '/documents/details/:project/:document',
+    component: DocumentDetailsPage,
+    hidden: true,
+  };
+
   const helpPage = {
     key: 'help',
     name: 'Help',
@@ -128,6 +138,7 @@ export const Routes = (auth) => {
     routes.push(helpPage);
     routes.push(documentsPage);
     routes.push(createDocumentPage);
+    routes.push(documentDetailsPage);
   } else {
     routes.push(homePage);
     routes.push(signInPage);

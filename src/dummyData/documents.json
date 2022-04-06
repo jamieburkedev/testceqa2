@@ -33,16 +33,17 @@
         "document description": "The document description",
         "attachmentsCount": 4,
         "contactsCount": 1,
-        "regionsCount": 2,
+        "regionsCount": 1,
         "countiesCount": 1,
         "citiesCount": 1,
-        "localActionCounts": 4,
+        "localActionCount": 4,
         "projectIssuesCount": 28,
         "reviewAgenciesCount": 19,
         "developmentTypesCount": 0,
         "internalNotesCount": 0,
         "libraryCount": 0,
-        "lettersCount": 0
+        "lettersCount": 0,
+        "locationCount": 1
     },
     {
         "id": 5,

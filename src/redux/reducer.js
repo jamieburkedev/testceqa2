@@ -11,6 +11,7 @@ export const initialState = {
   documentTypes: null,
   organizations: null,
   projects: null,
+  document: null,
 };
 
 const getExampleDataSuccess = (state, action) => ({
@@ -49,6 +50,11 @@ const getProjectsSuccess = (state, action) => ({
   projects: action.payload,
 });
 
+const getDocumentSuccess = (state, action) => ({
+  ...state,
+  document: action.payload,
+});
+
 export default handleActions({
   [C.GET_EXAMPLE_DATA_SUCCESS]: getExampleDataSuccess,
   [C.GET_AUTH_SUCCESS]: getAuthSuccess,
@@ -57,4 +63,5 @@ export default handleActions({
   [C.GET_DOCUMENT_TYPES_SUCCESS]: getDocumentTypesSuccess,
   [C.GET_ORGANIZATIONS_SUCCESS]: getOrganizationsSuccess,
   [C.GET_PROJECTS_SUCCESS]: getProjectsSuccess,
+  [C.GET_DOCUMENT_SUCCESS]: getDocumentSuccess,
 }, initialState);

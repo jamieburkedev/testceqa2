@@ -35,3 +35,6 @@ export const getOrganizationsSuccess = createAction(C.GET_ORGANIZATIONS_SUCCESS)
 
 export const getProjects = createAction(C.GET_PROJECTS);
 export const getProjectsSuccess = createAction(C.GET_PROJECTS_SUCCESS);
+
+export const getDocument = createAction(C.GET_DOCUMENT);
+export const getDocumentSuccess = createAction(C.GET_DOCUMENT_SUCCESS);

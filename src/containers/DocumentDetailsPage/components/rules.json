@@ -1,0 +1,109 @@
+{
+    "component": [
+        {
+            "name": "superUserFeatures",
+            "permissions": [
+                {
+                    "role": "superUser",
+                    "display": true
+                }
+            ]
+        },
+        {
+            "name": "locationIndicator",
+            "documentTypes": [
+                "noc"
+            ],
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true
+                }
+            ]
+        },
+        {
+            "name": "localActionTypeIndicator",
+            "documentTypes": [
+                "noc"
+            ],
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true
+                }
+            ]
+        },
+        {
+            "name": "projectIssuesIndicator",
+            "documentTypes": [
+                "noc"
+            ],
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true
+                }
+            ]
+        },
+        {
+            "name": "developmentTypesIndicator",
+            "documentTypes": [
+                "noc"
+            ],
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true
+                }
+            ]
+        },
+        {
+            "name": "reviewAgenciesIndicator",
+            "documentTypes": [
+                "noc"
+            ],
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true
+                },
+                {
+                    "role": "superUser",
+                    "display": true
+                }
+            ]
+        },
+        {
+            "name": "contactsIndicator",
+            "documentTypes": [
+                "noc"
+            ],
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true
+                },
+                {
+                    "role": "superUser",
+                    "display": true
+                }
+            ]
+        },
+        {
+            "name": "regionsIndicator",
+            "documentTypes": [
+                "noc"
+            ],
+            "permissions": [
+                {
+                    "role": "user",
+                    "display": true
+                },
+                {
+                    "role": "superUser",
+                    "display": true
+                }
+            ]
+        }
+    ]
+}
