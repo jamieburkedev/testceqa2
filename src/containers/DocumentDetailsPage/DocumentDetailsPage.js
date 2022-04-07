@@ -1,5 +1,4 @@
 import React from 'react';
-import { Page } from 'state-template';
 import { headerPadding } from '../../utils/environment';
 
 import DocumentDetailsPageContent from './components/DocumentDetailsPageContent';

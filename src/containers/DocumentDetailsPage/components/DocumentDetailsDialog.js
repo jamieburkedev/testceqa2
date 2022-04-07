@@ -1,4 +1,4 @@
-import React, { useEffect, useState, Component } from 'react';
+import React, { useEffect, useState } from 'react';
 import T from 'prop-types';
 import { Button, ButtonRow, FieldDate, FieldReactSelect, FieldInput, Form as ReduxForm } from 'state-template';
 import { Dialog, DialogContent } from '@material-ui/core';
@@ -10,11 +10,12 @@ import { createStructuredSelector } from 'reselect';
 import * as selectors from 'redux/selectors';
 import InfoSharpIcon from '@mui/icons-material/InfoSharp';
 import { Grid } from '@mui/material';
+import { change } from 'redux-form';
 import schema from '../../../schema/schema';
 
 const height = 35;
 
-export const indicatorSeparatorStyle = {
+const indicatorSeparatorStyle = {
   alignSelf: 'stretch',
   backgroundColor: 'lightgray',
   width: 1,
@@ -22,38 +23,52 @@ export const indicatorSeparatorStyle = {
 
 const CaretDownIcon = () => <div className={'ca-gov-icon-triangle-down'} />;
 
-export const DropdownIndicator = (props) => (
+const DropdownIndicator = (props) => (
   <components.DropdownIndicator {...props}>
     <CaretDownIcon />
   </components.DropdownIndicator>
 );
 
-// eslint-disable-next-line max-len
-export const IndicatorSeparator = ({ innerProps }) => <span style={indicatorSeparatorStyle} {...innerProps} />;
+const IndicatorSeparator = ({ innerProps }) => <span style={indicatorSeparatorStyle} {...innerProps} />;
 
-class MenuList extends Component {
-  render() {
-    const { children, maxHeight } = this.props;
+const MenuList = (props) => {
+  const { children, maxHeight } = props;
 
-    return (
-      <List
-        height={maxHeight}
-        itemCount={children.length}
-        itemSize={height}
-      >
-        {({ index, style }) => <div style={style}>{children[index]}</div>}
-      </List>
-    );
-  }
-}
+  return (
+    <List
+      height={maxHeight}
+      itemCount={children.length}
+      itemSize={height}
+    >
+      {({ index, style }) => <div style={style}>{children[index]}</div>}
+    </List>
+  );
+};
 
 export const DocumentDetailsDialog = (props) => {
   const {
     display,
     closeDialog,
     organizationsSelector,
+    documentTypesSelector,
+    details,
+    updateField,
   } = props;
+
+  const findDocumentSubTypeValues = (subType) => {
+    let subTypes = [];
+
+    const foundSubTypes = documentTypesSelector.find((x) => x.value === subType);
+    if (foundSubTypes) {
+      subTypes = foundSubTypes.types;
+    }
+
+    return subTypes;
+  };
+
   const [open, setOpen] = useState(false);
+  const [documentTypeState, setDocumentTypeState] = useState();
+  const [documentSubTypeState, setDocumentSubTypeState] = useState([]);
 
   useEffect(() => {
     if (display === true) {
@@ -61,15 +76,51 @@ export const DocumentDetailsDialog = (props) => {
     }
   }, [display]);
 
+  useEffect(() => {
+    if (documentTypeState) {
+      if (documentTypeState === 'nod') {
+        setDocumentSubTypeState(findDocumentSubTypeValues(documentTypeState));
+        updateField('documentDetailsDialog', 'documentSubtype', []);
+      } else if (documentTypeState === 'noc') {
+        setDocumentSubTypeState(findDocumentSubTypeValues(documentTypeState));
+        updateField('documentDetailsDialog', 'documentSubtype', []);
+      } else {
+        setDocumentSubTypeState(findDocumentSubTypeValues(documentTypeState));
+        updateField('documentDetailsDialog', 'documentSubtype', []);
+      }
+    }
+    // eslint-disable-next-line
+    }, [documentTypeState]);
+
   const handleClose = () => {
     setOpen(false);
     closeDialog('documentDetailsDialog');
+  };
+
+  // console.log(details);
+  const initialValues = {
+    documentTitle: details.title,
+    documentDescription: details.documentDescription,
+    receivedDate: details.receivedDate,
+    leadOrPublicAgency: { value: details.leadAgency.id, label: details.leadAgency.name },
+    documentType: { value: details.documentType.id, label: details.documentType.name },
+    documentSubtype: { value: details.documentType.subId, label: details.documentType.subName },
+  };
+
+  useEffect(() => {
+    setDocumentSubTypeState(findDocumentSubTypeValues(details.documentType.id));
+    // eslint-disable-next-line
+  }, []);
+
+  const changeDocumentType = (event) => {
+    setDocumentTypeState(event.value);
   };
 
   return (
     <ReduxForm
       form={'documentDetailsDialog'}
       onSubmit={'submit'}
+      initialValues={initialValues}
     >
       <Dialog
         open={open}
@@ -83,11 +134,6 @@ export const DocumentDetailsDialog = (props) => {
         }}
       >
 
-        {/* <DialogTitle
-                    id={'scroll-dialog-title'}
-                >
-                    {'Document Details'}
-                </DialogTitle> */}
         <DialogContent dividers>
           <Grid container direction={'row'} alignItems={'center'} style={{ marginTop: '-30px' }}>
             <Grid item>
@@ -105,7 +151,6 @@ export const DocumentDetailsDialog = (props) => {
               <FieldReactSelect
                 name={'leadOrPublicAgency'}
                 filterOption={createFilter({ ignoreAccents: false })}
-                isMulti
                 components={{ MenuList, IndicatorSeparator, DropdownIndicator }}
                 options={organizationsSelector.agencies}
                 placeholder={'Choose Lead/Public Agency'}
@@ -120,13 +165,18 @@ export const DocumentDetailsDialog = (props) => {
             <div className={'col-md-5'}>
               <FieldReactSelect
                 {...schema.document.documentType}
-                options={[]}
+                options={documentTypesSelector}
+                onChange={changeDocumentType}
+                styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
               />
             </div>
             <div className={'col-md-7'}>
               <FieldReactSelect
-                {...schema.document.documentSubType}
-                options={[]}
+                {...schema.document.subType}
+                options={documentSubTypeState}
+                required={documentSubTypeState.length > 0}
+                isDisabled={!(documentSubTypeState.length > 0)}
+                styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
               />
             </div>
           </div>
@@ -144,15 +194,8 @@ export const DocumentDetailsDialog = (props) => {
               <div>
                 <FieldInput
                   {...schema.document.title}
-                                    // {...documentSchema.description}
-                                    // onChange={(event) => setNumDocumentDescriptionCharactersState(event.target.value.length)}
                   maxLength={schema.document.title.length}
                 />
-                {/* <div style={{ fontSize: '80%', fontWeight: '400', marginTop: '-13px', paddingBottom: '9px' }}>
-                        {MAX_DESCRIPTION_LENGTH - numDocumentDescriptionCharactersState}
-                        {' '}
-                    characters left
-                    </div> */}
               </div>
             </div>
           </div>
@@ -160,14 +203,9 @@ export const DocumentDetailsDialog = (props) => {
             <div className={'col-md-12'}>
               <FieldInput
                 {...schema.document.description}
-                                // onChange={(event) => setNumDocumentDescriptionCharactersState(event.target.value.length)}
                 maxLength={schema.document.description.length}
               />
-              {/* <div style={{ fontSize: '80%', fontWeight: '400', marginTop: '-13px', paddingBottom: '9px' }}>
-                        {MAX_DESCRIPTION_LENGTH - numDocumentDescriptionCharactersState}
-                        {' '}
-                    characters left
-                    </div> */}
+
             </div>
           </div>
           <ButtonRow style={{ textAlign: 'right' }}>
@@ -177,7 +215,7 @@ export const DocumentDetailsDialog = (props) => {
               name={'close'}
               style={{ marginRight: '5px' }}
             >
-              Cancel
+              Close
             </Button>
             <Button
               className={'btn-custom-teal-outline'}
@@ -200,10 +238,27 @@ DocumentDetailsDialog.propTypes = {
   display: T.bool.isRequired,
   closeDialog: T.func.isRequired,
   organizationsSelector: T.object,
+  documentTypesSelector: T.array.isRequired,
+  details: T.object,
+  updateField: T.func.isRequired,
 };
 
 DocumentDetailsDialog.defaultProps = {
   organizationsSelector: [],
+  details: null,
+};
+
+IndicatorSeparator.propTypes = {
+  innerProps: T.object,
+};
+
+IndicatorSeparator.defaultProps = {
+  innerProps: null,
+};
+
+MenuList.propTypes = {
+  children: T.object.isRequired,
+  maxHeight: T.number.isRequired,
 };
 
 export const mapStateToProps = createStructuredSelector({
@@ -211,6 +266,10 @@ export const mapStateToProps = createStructuredSelector({
   organizationsSelector: selectors.getOrganizations(),
 });
 
+export const mapDispatchToProps = (dispatch) => ({
+  updateField: (form, field, newValue) => dispatch(change(form, field, newValue)),
+});
+
 const usingRouter = withRouter(DocumentDetailsDialog);
-const usingRedux = connect(mapStateToProps, null)(usingRouter);
+const usingRedux = connect(mapStateToProps, mapDispatchToProps)(usingRouter);
 export default usingRedux;

@@ -23,9 +23,9 @@ const schema = {
       required: true,
       name: 'documentType',
     },
-    documentSubType: {
+    subType: {
       label: 'Select Document SubType',
-      name: 'documentSubType',
+      name: 'documentSubtype',
     },
     receivedDate: {
       label: 'Received Date',

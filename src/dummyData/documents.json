@@ -17,10 +17,10 @@
             "name": "Humboldt County"
         },
         "documentType": {
-            "id": "??",
+            "id": "noc",
             "name": "NOC",
-            "subId": "??",
-            "subName": "RIR"
+            "subId": "24",
+            "subName": "Revised Environmental Impact Rep (RIR)"
         },
         "createdDate": "10/13/2021",
         "submittedDate": "10/15/2021",
@@ -30,7 +30,7 @@
             "id": 255,
             "name": "Published"
         },
-        "document description": "The document description",
+        "documentDescription": "The document description",
         "attachmentsCount": 4,
         "contactsCount": 1,
         "regionsCount": 1,
@@ -74,7 +74,7 @@
             "id": 1,
             "name": "Unsubmitted"
         },
-        "document description": "??",
+        "documentDescription": "??",
         "attachmentsCount": 0,
         "contactsCount": 0,
         "regionsCount": 0,

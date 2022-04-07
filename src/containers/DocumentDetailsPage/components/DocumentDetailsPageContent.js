@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Page, Card, Form as ReduxForm, Button, ButtonRow } from 'state-template';
+import { Page, Card, Button, ButtonRow } from 'state-template';
 import { withRouter, useParams } from 'react-router-dom';
 import { createStructuredSelector } from 'reselect';
 import { connect } from 'react-redux';
@@ -14,7 +14,7 @@ import CheckCircleSharpIcon from '@mui/icons-material/CheckCircleSharp';
 import BlockSharpIcon from '@mui/icons-material/BlockSharp';
 import theme from '../../../style/components/mui';
 import { calculateRole, showComponent } from '../../../utils/rendering';
-import DocumentDetails from './DocumentDetailsDialog';
+import DocumentDetailsDialog from './DocumentDetailsDialog';
 import rules from './rules.json';
 
 export const DocumentDetailsPageContent = (props) => {
@@ -39,8 +39,8 @@ export const DocumentDetailsPageContent = (props) => {
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    // eslint-disable-next-line
     documentDispatch(queryParams);
+    // eslint-disable-next-line
   }, [refresh]);
 
   const stepper = () => (
@@ -307,10 +307,12 @@ export const DocumentDetailsPageContent = (props) => {
   };
 
   const editLeft = () => {
+    // eslint-disable-next-line no-console
     console.log('editLeft');
   };
 
   const editRight = () => {
+    // eslint-disable-next-line no-console
     console.log('editRight');
   };
 
@@ -436,6 +438,20 @@ export const DocumentDetailsPageContent = (props) => {
     }
   };
 
+  const showDocumentDetailsDialog = () => {
+    if (editDocumentDetailsState === true) {
+      return (
+        <DocumentDetailsDialog
+          display={editDocumentDetailsState}
+          closeDialog={(x) => closeDialog(x)}
+          details={documentSelector}
+        />
+      );
+    }
+
+    return null;
+  };
+
   if (documentSelector !== null) {
     return (
       <Page title={documentSelector.title}>
@@ -444,10 +460,8 @@ export const DocumentDetailsPageContent = (props) => {
           {documentSummaryCard()}
           {statusIndicatorsCard()}
           {details()}
-          <DocumentDetails
-            display={editDocumentDetailsState}
-            closeDialog={(x) => closeDialog(x)}
-          />
+          {showDocumentDetailsDialog()}
+
         </>
       </Page>
     );
