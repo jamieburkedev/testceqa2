@@ -38,3 +38,6 @@ export const getProjectsSuccess = createAction(C.GET_PROJECTS_SUCCESS);
 
 export const getDocument = createAction(C.GET_DOCUMENT);
 export const getDocumentSuccess = createAction(C.GET_DOCUMENT_SUCCESS);
+
+export const getDocumentAttachments = createAction(C.GET_DOCUMENT_ATTACHMENTS);
+export const getDocumentAttachmentsSuccess = createAction(C.GET_DOCUMENT_ATTACHMENTS_SUCCESS);

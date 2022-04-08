@@ -15,6 +15,7 @@ import dummyProjects from '../dummyData/projects.json';
 import dummyDocumentTypes from '../dummyData/documentTypes.json';
 // import dummyMyProjectDocuments from '../dummyData/projectDocuments.json';
 import dummyDocuments from '../dummyData/documents.json';
+import dummyDocumentAttachments from '../dummyData/documentAttachments.json';
 
 const { EXAMPLE_API, AUTHENTICATION_TYPES } = window.config;
 
@@ -128,6 +129,22 @@ export function* getDocumentTypes() {
   yield put(actions.getDocumentTypesSuccess(dummyGetDocumentTypesAPI()));
 }
 
+const dummyGetDocumentAttachmentsAPI = (input) => {
+  const documentAttachments = [];
+
+  dummyDocumentAttachments.forEach((doc) => {
+    if (doc.projectId === input.projectId && doc.documentId === input.documentId) {
+      documentAttachments.push(doc);
+    }
+  });
+
+  return documentAttachments;
+};
+
+export function* getDocumentAttachments(input) {
+  yield put(actions.getDocumentAttachmentsSuccess(dummyGetDocumentAttachmentsAPI(input.payload)));
+}
+
 export function* loginUser(input) {
   const foundUser = dummyUsers.find((user) => user.email === input.payload.email);
   if (foundUser) {
@@ -213,5 +230,6 @@ export default function* exampleSaga() {
     takeEvery(C.GET_ORGANIZATIONS, withAsync(getOrganizations)),
     takeEvery(C.GET_PROJECTS, withAsync(getProjects)),
     takeEvery(C.GET_DOCUMENT, withAsync(getDocument)),
+    takeEvery(C.GET_DOCUMENT_ATTACHMENTS, withAsync(getDocumentAttachments)),
   ]);
 }

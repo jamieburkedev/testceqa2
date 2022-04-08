@@ -77,6 +77,64 @@ body {
   color:  #298f45;
 }
 
+.btn-custom-blue-outline,  .btn-custom-blue-outline:active {
+  border-color: #0104bd;
+  background-color: #ffffff;
+  color:  #0104bd;
+  // border-color: #29448f;
+  // background-color: white;
+  // color:  #29448f;
+}
+
+.btn-custom-blue-outline:hover {
+  background-color: #0104bd;
+  border-color: #0104bd;
+  color:  #ffffff;
+  // background-color: #29448f;
+  // border-color: #29448f;
+  // color:  #ffffff;
+}
+
+.btn-custom-blue-outline:disabled{
+  background-color: #0104bd;
+  border-color: white;
+  color:  white;
+  // background-color: #ffffff;
+  // border-color: #29448f;
+  // color:  #29448f;
+}
+
+.btn-custom-red-outline,  .btn-custom-red-outline:active {
+  border-color: #aa0000;
+  background-color: #ffffff;
+  color:  #aa0000;
+  // border-color: #29448f;
+  // background-color: white;
+  // color:  #29448f;
+}
+
+.btn-custom-red-outline:hover {
+  background-color: #aa0000;
+  border-color: #aa0000;
+  color:  #ffffff;
+  // background-color: #29448f;
+  // border-color: #29448f;
+  // color:  #ffffff;
+}
+
+.btn-custom-red-outline:disabled{
+  background-color: #aa0000;
+  border-color: white;
+  color:  white;
+  // background-color: #ffffff;
+  // border-color: #29448f;
+  // color:  #29448f;
+}
+
+.table-disable-highlight tbody tr:hover {    
+  background-color: rgb(255, 255, 255);
+}
+
 /* MEDIA QUERIES */
 @media screen and (max-width: 991px) {
   .headerTopPadding{

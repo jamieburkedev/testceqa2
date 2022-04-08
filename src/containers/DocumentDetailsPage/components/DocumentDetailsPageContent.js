@@ -15,6 +15,7 @@ import BlockSharpIcon from '@mui/icons-material/BlockSharp';
 import theme from '../../../style/components/mui';
 import { calculateRole, showComponent } from '../../../utils/rendering';
 import DocumentDetailsDialog from './DocumentDetailsDialog';
+import DocumentAttachmentsEditDialog from './DocumentAttachmentsEditDialog';
 import rules from './rules.json';
 
 export const DocumentDetailsPageContent = (props) => {
@@ -27,6 +28,7 @@ export const DocumentDetailsPageContent = (props) => {
 
   const { DOCUMENT_STATUS } = window.config;
   const [editDocumentDetailsState, setEditDocumentDetailsState] = useState(false);
+  const [editDocumentAttachmentsState, setEditDocumentAttachmentsState] = useState(false);
 
   const queryParams = useParams();
   const steps = ['Created', 'Submitted', 'Received', 'Published'];
@@ -380,6 +382,10 @@ export const DocumentDetailsPageContent = (props) => {
     setEditDocumentDetailsState(true);
   };
 
+  const openEditDocumentAttachmentsDialog = () => {
+    setEditDocumentAttachmentsState(true);
+  };
+
   const details = () => {
     if (documentSelector) {
       return (
@@ -388,7 +394,7 @@ export const DocumentDetailsPageContent = (props) => {
           <div className={''} style={{ margin: 'auto', width: '80%' }}>
             {documentWidget('Document Details', 'Basic information regarding this document', null, 'editDocumentDetails', 'Edit', openEditDocumentDetailsDialog)}
             <hr />
-            {documentWidget('Attachments', 'Attachments are ...', documentSelector.attachmentsCount, 'editAttachments', 'Edit', editLeft, 'addAttachments', 'Add', editRight)}
+            {documentWidget('Attachments', 'Attachments are ...', documentSelector.attachmentsCount, 'editAttachments', 'Edit', openEditDocumentAttachmentsDialog, 'addAttachments', 'Add', editRight)}
             <hr />
             {documentWidget('Contacts', 'Contacts are ...', documentSelector.contactsCount, 'editContacts', 'Edit', editLeft, 'addContacts', 'Add', editRight)}
             <hr />
@@ -436,6 +442,9 @@ export const DocumentDetailsPageContent = (props) => {
     if (dialog === 'documentDetailsDialog') {
       setEditDocumentDetailsState(false);
     }
+    if (dialog === 'documentAttachmentsEditDialog') {
+      setEditDocumentAttachmentsState(false);
+    }
   };
 
   const showDocumentDetailsDialog = () => {
@@ -443,6 +452,20 @@ export const DocumentDetailsPageContent = (props) => {
       return (
         <DocumentDetailsDialog
           display={editDocumentDetailsState}
+          closeDialog={(x) => closeDialog(x)}
+          details={documentSelector}
+        />
+      );
+    }
+
+    return null;
+  };
+
+  const showEditDocumentAttachmentsDialog = () => {
+    if (editDocumentAttachmentsState === true) {
+      return (
+        <DocumentAttachmentsEditDialog
+          display={editDocumentAttachmentsState}
           closeDialog={(x) => closeDialog(x)}
           details={documentSelector}
         />
@@ -461,6 +484,7 @@ export const DocumentDetailsPageContent = (props) => {
           {statusIndicatorsCard()}
           {details()}
           {showDocumentDetailsDialog()}
+          {showEditDocumentAttachmentsDialog()}
 
         </>
       </Page>

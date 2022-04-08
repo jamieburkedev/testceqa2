@@ -11,6 +11,7 @@ export const selectDocumentTypes = (state) => selectDomain(state).documentTypes;
 export const selectOrganizations = (state) => selectDomain(state).organizations;
 export const selectProjects = (state) => selectDomain(state).projects;
 export const selectDocument = (state) => selectDomain(state).document;
+export const selectDocumentAttachments = (state) => selectDomain(state).documentAttachments;
 
 export const getExampleData = () => createSelector(
   selectExampleData,
@@ -55,4 +56,9 @@ export const getProjects = () => createSelector(
 export const getDocument = () => createSelector(
   selectDocument,
   (document) => document,
+);
+
+export const getDocumentAttachments = () => createSelector(
+  selectDocumentAttachments,
+  (documentAttachments) => documentAttachments,
 );
