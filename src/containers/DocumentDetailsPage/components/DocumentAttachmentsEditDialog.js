@@ -42,6 +42,7 @@ export const DocumentAttachmentsEditDialog = (props) => {
     closeDialog,
     documentAttachmentsSelector,
     documentAttachmentsDispatch,
+    openAddDocumentAttachmentsDialog,
   } = props;
 
   const [open, setOpen] = useState(false);
@@ -137,6 +138,13 @@ export const DocumentAttachmentsEditDialog = (props) => {
               <h1>Attachments</h1>
             </Grid>
           </Grid>
+          <Button
+            className={'btn-custom-teal-outline'}
+            onClick={openAddDocumentAttachmentsDialog}
+            iconProps={{ name: 'plus-line' }}
+          >
+            Add Attachment
+          </Button>
           {renderTable()}
           <ButtonRow style={{ textAlign: 'right' }}>
             <Button
@@ -166,18 +174,13 @@ Actions.defaultProps = {
 
 };
 
-// details,
-// display,
-// closeDialog,
-// documentAttachmentsSelector,
-// documentAttachmentsDispatch,
-
 DocumentAttachmentsEditDialog.propTypes = {
   details: T.object.isRequired,
   display: T.bool.isRequired,
   closeDialog: T.func.isRequired,
   documentAttachmentsSelector: T.array,
   documentAttachmentsDispatch: T.func.isRequired,
+  openAddDocumentAttachmentsDialog: T.func.isRequired,
 };
 
 DocumentAttachmentsEditDialog.defaultProps = {
