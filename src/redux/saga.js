@@ -97,6 +97,21 @@ export function* getDocument(input) {
   yield put(actions.getDocumentSuccess(dummyGetDocumentAPI(input.payload)));
 }
 
+const dummyGetDocumentContactsAPI = (input) => {
+  const foundProject = dummyDocuments.find((x) => x.project.id === Number(input.projectId));
+  if (foundProject) {
+    if (foundProject.id === Number(input.documentId)) {
+      return foundProject.contacts;
+    }
+  }
+
+  return null;
+};
+
+export function* getDocumentContacts(input) {
+  yield put(actions.getDocumentContactsSuccess(dummyGetDocumentContactsAPI(input.payload)));
+}
+
 export function* appMsalToken(input) {
   const { apiScopes, msalConfig } = input.payload;
 
@@ -231,5 +246,6 @@ export default function* exampleSaga() {
     takeEvery(C.GET_PROJECTS, withAsync(getProjects)),
     takeEvery(C.GET_DOCUMENT, withAsync(getDocument)),
     takeEvery(C.GET_DOCUMENT_ATTACHMENTS, withAsync(getDocumentAttachments)),
+    takeEvery(C.GET_DOCUMENT_CONTACTS, withAsync(getDocumentContacts)),
   ]);
 }

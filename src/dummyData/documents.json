@@ -30,6 +30,43 @@
             "id": 255,
             "name": "Published"
         },
+        "contacts": [
+            {
+                "id": 1,
+                "fullName": "Tony Stark",
+                "authority": "Marvel",
+                "jobTitle": "Ironman",
+                "phone": 9161234567,
+                "email": "tony.stark@marvel.com",
+                "address1": "101 Marvel Street",
+                "city": "Gotham",
+                "state": {
+                    "id": 1,
+                    "name": "Alaska"
+                },
+                "zipCode": 12345,
+                "contactTypes": [
+                    {
+                        "id": 1,
+                        "name": "Lead/Public Agency"
+                    },
+                    {
+                        "id": 2,
+                        "name": "Project Applicant"
+                    },
+                    {
+                        "id": 3,
+                        "name": "Parties Undertaking Project"
+                    },
+                    {
+                        "id": 4,
+                        "name": "Responsible Agency"
+                    }
+                    
+                ]
+                
+            }
+        ],
         "documentDescription": "The document description",
         "attachmentsCount": 4,
         "contactsCount": 1,
