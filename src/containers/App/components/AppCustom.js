@@ -28,9 +28,12 @@ const AppCustom = (props) => {
         const numberOfSlash = (history.location.pathname.match(/\//g) || []).length;
         const lastCharacter = history.location.pathname.slice(-1);
 
-        // Verify the user didn't add any extra parameters
         if (numberOfSlash === 4) {
-          notFound = false;
+          if (history.location.pathname.endsWith('/')) {
+            notFound = true;
+          } else {
+            notFound = false;
+          }
         } else if (numberOfSlash === 5) {
           if (lastCharacter === '/') {
             notFound = false;
