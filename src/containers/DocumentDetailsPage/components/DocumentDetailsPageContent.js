@@ -15,9 +15,9 @@ import BlockSharpIcon from '@mui/icons-material/BlockSharp';
 import theme from '../../../style/components/mui';
 import { calculateRole, showComponent } from '../../../utils/rendering';
 import DocumentDetailsDialog from './DocumentDetailsDialog';
-import DocumentAttachmentsEditDialog from './DocumentAttachmentsEditDialog';
 import DocumentAttachmentsAddDialog from './DocumentAttachmentsAddDialog';
-import DocumentContactsEditDialog from './DocumentContactsEditDialog';
+
+import DocumentContentEditDialog from './DocumentContentEditDialog';
 import rules from './rules.json';
 
 export const DocumentDetailsPageContent = (props) => {
@@ -29,12 +29,7 @@ export const DocumentDetailsPageContent = (props) => {
   } = props;
 
   const { DOCUMENT_STATUS } = window.config;
-  const [editDocumentDetailsState, setEditDocumentDetailsState] = useState(false);
-
-  const [editDocumentAttachmentsState, setEditDocumentAttachmentsState] = useState(false);
-  const [addDocumentAttachmentsState, setAddDocumentAttachmentsState] = useState(false);
-
-  const [editDocumentContactsState, setEditDocumentContactsState] = useState(false);
+  const [documentContentDialogState, setDocumentContentDialogState] = useState();
 
   const queryParams = useParams();
   const steps = ['Created', 'Submitted', 'Received', 'Published'];
@@ -385,27 +380,26 @@ export const DocumentDetailsPageContent = (props) => {
   };
 
   const openEditDocumentDetailsDialog = () => {
-    setEditDocumentDetailsState(true);
+    setDocumentContentDialogState('EDIT_DETAILS');
   };
 
   const openEditDocumentAttachmentsDialog = () => {
-    setEditDocumentAttachmentsState(true);
+    setDocumentContentDialogState('EDIT_ATTACHMENTS');
   };
 
   const openAddDocumentAttachmentsDialog = () => {
-    setAddDocumentAttachmentsState(true);
-  };
-
-  const changeToAddDocumentAttachmentsDialog = () => {
-    setEditDocumentAttachmentsState(false);
-    setAddDocumentAttachmentsState(true);
+    setDocumentContentDialogState('ADD_ATTACHMENT');
   };
 
   const openEditDocumentContactsDialog = () => {
-    setEditDocumentContactsState(true);
+    setDocumentContentDialogState('EDIT_CONTACTS');
   };
 
-  const details = () => {
+  const openAddDocumentContactsDialog = () => {
+    setDocumentContentDialogState('ADD_CONTACT');
+  };
+
+  const renderDetails = () => {
     if (documentSelector) {
       return (
         <>
@@ -415,7 +409,7 @@ export const DocumentDetailsPageContent = (props) => {
             <hr />
             {documentWidget('Attachments', 'Attachments are ...', documentSelector.attachmentsCount, 'editAttachments', 'Edit', openEditDocumentAttachmentsDialog, 'addAttachments', 'Add', openAddDocumentAttachmentsDialog)}
             <hr />
-            {documentWidget('Contacts', 'Contacts are ...', documentSelector.contactsCount, 'editContacts', 'Edit', openEditDocumentContactsDialog, 'addContacts', 'Add', editRight)}
+            {documentWidget('Contacts', 'Contacts are ...', documentSelector.contactsCount, 'editContacts', 'Edit', openEditDocumentContactsDialog, 'addContacts', 'Add', openAddDocumentContactsDialog)}
             <hr />
             {documentWidget('Regions', 'Regions are ...', documentSelector.regionsCount, 'editRegions', 'Edit', editLeft, 'addRegions', 'Add', editRight)}
             <hr />
@@ -457,75 +451,72 @@ export const DocumentDetailsPageContent = (props) => {
     return null;
   };
 
-  const closeDialog = (dialog) => {
-    if (dialog === 'documentDetailsDialog') {
-      setEditDocumentDetailsState(false);
-    }
-    if (dialog === 'documentAttachmentsEditDialog') {
-      setEditDocumentAttachmentsState(false);
-    }
+  const closeDialog = () => {
+    setDocumentContentDialogState();
+  };
 
-    if (dialog === 'documentAttachmentsAddDialog') {
-      setAddDocumentAttachmentsState(false);
-    }
-
-    if (dialog === 'documentContactsEditDialog') {
-      setEditDocumentContactsState(false);
+  const changeToAddMode = (mode) => {
+    if (mode === 'ADD_ATTACHMENT') {
+      setDocumentContentDialogState('ADD_ATTACHMENT');
     }
   };
 
-  const showDocumentDetailsDialog = () => {
-    if (editDocumentDetailsState === true) {
+  const renderDocumentContentDialog = () => {
+    if (documentContentDialogState === 'EDIT_DETAILS') {
       return (
         <DocumentDetailsDialog
-          display={editDocumentDetailsState}
+          display
           closeDialog={(x) => closeDialog(x)}
           details={documentSelector}
         />
       );
     }
 
-    return null;
-  };
-
-  const showEditDocumentAttachmentsDialog = () => {
-    if (editDocumentAttachmentsState === true) {
+    if (documentContentDialogState === 'EDIT_ATTACHMENTS') {
       return (
-        <DocumentAttachmentsEditDialog
-          display={editDocumentAttachmentsState}
-          closeDialog={(x) => closeDialog(x)}
+        <DocumentContentEditDialog
+          title={'Attachments'}
+          type={documentContentDialogState}
+          display
+          closeDialog={closeDialog}
+          addButtonTitle={'Add Attachment'}
+          addDocumentContent={'ADD_ATTACHMENT'}
           details={documentSelector}
-          openAddDocumentAttachmentsDialog={changeToAddDocumentAttachmentsDialog}
+          openAddDocumentContentDialog={changeToAddMode}
         />
       );
     }
 
-    return null;
-  };
-
-  const showAddDocumentAttachmentsDialog = () => {
-    if (addDocumentAttachmentsState === true) {
+    if (documentContentDialogState === 'ADD_ATTACHMENT') {
       return (
         <DocumentAttachmentsAddDialog
-          display={addDocumentAttachmentsState}
+          display
           closeDialog={(x) => closeDialog(x)}
           details={documentSelector}
         />
       );
     }
 
-    return null;
-  };
-
-  const showEditDocumentContactsDialog = () => {
-    if (editDocumentContactsState === true) {
+    if (documentContentDialogState === 'EDIT_CONTACTS') {
       return (
-        <DocumentContactsEditDialog
-          display={editDocumentContactsState}
-          closeDialog={(x) => closeDialog(x)}
+        <DocumentContentEditDialog
+          title={'Contacts'}
+          type={documentContentDialogState}
+          display
+          closeDialog={closeDialog}
+          addButtonTitle={'Add Contact'}
+          addDocumentContent={'ADD_CONTACT'}
           details={documentSelector}
-          // openAddDocumentAttachmentsDialog={changeToAddDocumentAttachmentsDialog}
+          openAddDocumentContentDialog={changeToAddMode}
         />
+      );
+    }
+
+    if (documentContentDialogState === 'ADD_CONTACT') {
+      // eslint-disable-next-line no-console
+      console.log('need to immplement ADD CONTACT');
+      return (
+        null
       );
     }
 
@@ -539,11 +530,8 @@ export const DocumentDetailsPageContent = (props) => {
           {stepper()}
           {documentSummaryCard()}
           {statusIndicatorsCard()}
-          {details()}
-          {showDocumentDetailsDialog()}
-          {showEditDocumentAttachmentsDialog()}
-          {showAddDocumentAttachmentsDialog()}
-          {showEditDocumentContactsDialog()}
+          {renderDetails()}
+          {renderDocumentContentDialog()}
         </>
       </Page>
     );
