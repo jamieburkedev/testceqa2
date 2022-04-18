@@ -16,8 +16,8 @@ import theme from '../../../style/components/mui';
 import { calculateRole, showComponent } from '../../../utils/rendering';
 import DocumentDetailsDialog from './DocumentDetailsDialog';
 import DocumentAttachmentsAddDialog from './DocumentAttachmentsAddDialog';
-
 import DocumentContentEditDialog from './DocumentContentEditDialog';
+import DocumentContactDialog from './DocumentContactDialog';
 import rules from './rules.json';
 
 export const DocumentDetailsPageContent = (props) => {
@@ -455,9 +455,17 @@ export const DocumentDetailsPageContent = (props) => {
     setDocumentContentDialogState();
   };
 
-  const changeToAddMode = (mode) => {
+  const changeDialog = (mode) => {
     if (mode === 'ADD_ATTACHMENT') {
       setDocumentContentDialogState('ADD_ATTACHMENT');
+    }
+
+    if (mode === 'EDIT_CONTACT') {
+      setDocumentContentDialogState('EDIT_CONTACT');
+    }
+
+    if (mode === 'ADD_CONTACT') {
+      setDocumentContentDialogState('ADD_CONTACT');
     }
   };
 
@@ -480,9 +488,10 @@ export const DocumentDetailsPageContent = (props) => {
           display
           closeDialog={closeDialog}
           addButtonTitle={'Add Attachment'}
+          changeDocumentContent={'EDIT_ATTACHMENT'}
           addDocumentContent={'ADD_ATTACHMENT'}
           details={documentSelector}
-          openAddDocumentContentDialog={changeToAddMode}
+          changeDocumentDialog={changeDialog}
         />
       );
     }
@@ -505,18 +514,31 @@ export const DocumentDetailsPageContent = (props) => {
           display
           closeDialog={closeDialog}
           addButtonTitle={'Add Contact'}
+          changeDocumentContent={'EDIT_CONTACT'}
           addDocumentContent={'ADD_CONTACT'}
           details={documentSelector}
-          openAddDocumentContentDialog={changeToAddMode}
+          changeDocumentDialog={changeDialog}
+        />
+      );
+    }
+
+    if (documentContentDialogState === 'EDIT_CONTACT') {
+      return (
+        <DocumentContactDialog
+          type={documentContentDialogState}
+          display
+          closeDialog={closeDialog}
         />
       );
     }
 
     if (documentContentDialogState === 'ADD_CONTACT') {
-      // eslint-disable-next-line no-console
-      console.log('need to immplement ADD CONTACT');
       return (
-        null
+        <DocumentContactDialog
+          type={documentContentDialogState}
+          display
+          closeDialog={closeDialog}
+        />
       );
     }
 

@@ -41,10 +41,45 @@
                 "address1": "101 Marvel Street",
                 "city": "Gotham",
                 "state": {
-                    "id": 1,
-                    "name": "Alaska"
+                    "id": "CA",
+                    "name": "California"
                 },
                 "zipCode": 12345,
+                "contactTypes": [
+                    {
+                        "id": 1,
+                        "name": "Lead/Public Agency"
+                    },
+                    {
+                        "id": 2,
+                        "name": "Project Applicant"
+                    },
+                    {
+                        "id": 3,
+                        "name": "Parties Undertaking Project"
+                    },
+                    {
+                        "id": 4,
+                        "name": "Responsible Agency"
+                    }
+                    
+                ]
+                
+            },
+            {
+                "id": 2,
+                "fullName": "Bart Simpson",
+                "authority": "Twentieth Century Fox",
+                "jobTitle": "Having a cow",
+                "phone": 1115554468,
+                "email": "bart.simpson@cow.com",
+                "address1": "742 Evergreen Terrace",
+                "city": "Springfield",
+                "state": {
+                    "id": "OR",
+                    "name": "Oregon"
+                },
+                "zipCode": 80085,
                 "contactTypes": [
                     {
                         "id": 1,
@@ -69,7 +104,7 @@
         ],
         "documentDescription": "The document description",
         "attachmentsCount": 4,
-        "contactsCount": 1,
+        "contactsCount": 2,
         "regionsCount": 1,
         "countiesCount": 1,
         "citiesCount": 1,

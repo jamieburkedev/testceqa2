@@ -2,7 +2,9 @@ import {
   all, takeEvery, call, put,
 } from 'redux-saga/effects';
 import { withAsync, api, azureAuth2 } from 'state-template';
+// eslint-disable-next-line
 import jwt_decode from 'jwt-decode';
+// eslint-disable-next-line no-unused-vars
 import { callMsGraphPicture } from 'state-template/dist/utils/azureAuth2';
 import * as actions from './actions';
 import * as C from './constants';
@@ -16,6 +18,7 @@ import dummyDocumentTypes from '../dummyData/documentTypes.json';
 // import dummyMyProjectDocuments from '../dummyData/projectDocuments.json';
 import dummyDocuments from '../dummyData/documents.json';
 import dummyDocumentAttachments from '../dummyData/documentAttachments.json';
+import dummyStates from '../dummyData/states.json';
 
 const { EXAMPLE_API, AUTHENTICATION_TYPES } = window.config;
 
@@ -41,6 +44,16 @@ const dummyGetBroadcastAPI = () => {
 
 export function* getBroadcasts() {
   yield put(actions.getBroadcastsSuccess(dummyGetBroadcastAPI()));
+}
+
+const dummyGetStatesAPI = () => {
+  const states = dummyStates;
+
+  return states;
+};
+
+export function* getStates() {
+  yield put(actions.getStatesSuccess(dummyGetStatesAPI()));
 }
 
 const dummyGetMyDocumentsAPI = (input) => {
@@ -110,6 +123,10 @@ const dummyGetDocumentContactsAPI = (input) => {
 
 export function* getDocumentContacts(input) {
   yield put(actions.getDocumentContactsSuccess(dummyGetDocumentContactsAPI(input.payload)));
+}
+
+export function* getEditDocumentContact(input) {
+  yield put(actions.getEditDocumentContactSuccess(input.payload));
 }
 
 export function* appMsalToken(input) {
@@ -230,6 +247,7 @@ export function* initApp(input) {
     }
     yield getOrganizations();
     yield getDocumentTypes();
+    yield getStates();
   }
 }
 
@@ -247,5 +265,7 @@ export default function* exampleSaga() {
     takeEvery(C.GET_DOCUMENT, withAsync(getDocument)),
     takeEvery(C.GET_DOCUMENT_ATTACHMENTS, withAsync(getDocumentAttachments)),
     takeEvery(C.GET_DOCUMENT_CONTACTS, withAsync(getDocumentContacts)),
+    takeEvery(C.GET_EDIT_DOCUMENT_CONTACT, withAsync(getEditDocumentContact)),
+    takeEvery(C.GET_STATES, withAsync(getStates)),
   ]);
 }

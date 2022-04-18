@@ -21,9 +21,10 @@ const Actions = (props) => {
     rightButtonText,
     rightButtonType,
     rightButtonOnClick,
+    changeDocumentDialog,
   } = props;
 
-  // Left button used for redirectiong to URL or Editting
+  // Left button used for redirectiong to URL or Editing
   const renderLeftButton = () => {
     if (leftButtonType === 'link') {
       return (
@@ -39,7 +40,7 @@ const Actions = (props) => {
         <Button
           className={'btn-sm btn-custom-teal-outline'}
           text={leftButtonText}
-          onClick={leftButtonOnClick}
+          onClick={changeDocumentDialog}
         />
       );
     }
@@ -90,11 +91,13 @@ export const DocumentContentEditDialog = (props) => {
     closeDialog,
     documentAttachmentsSelector,
     documentAttachmentsDispatch,
-    openAddDocumentContentDialog,
+    changeDocumentDialog,
     documentContactsDispatch,
     documentContactsSelector,
     addButtonTitle,
+    changeDocumentContent,
     addDocumentContent,
+    editDocumentContactDispatch,
   } = props;
 
   const [open, setOpen] = useState(false);
@@ -136,6 +139,14 @@ export const DocumentContentEditDialog = (props) => {
     console.log('Will call saga to delete Item', actionType, doc);
   };
 
+  const changeDialog = (doc) => {
+    if (changeDocumentContent === 'EDIT_CONTACT') {
+      // Save the current conact so we know which contact to edit
+      editDocumentContactDispatch(doc);
+    }
+    changeDocumentDialog(changeDocumentContent);
+  };
+
   const formatRecords = () => {
     const formattedRecords = [];
 
@@ -162,6 +173,7 @@ export const DocumentContentEditDialog = (props) => {
           <Actions
             leftButtonType={'modal'}
             leftButtonText={'View/Edit'}
+            changeDocumentDialog={() => changeDialog(doc)}
             rightButtonOnClick={() => deleteItem({ actionType: type, doc })}
             rightButtonText={'Delete'}
           />
@@ -253,7 +265,7 @@ export const DocumentContentEditDialog = (props) => {
           </Grid>
           <Button
             className={'btn-custom-teal-outline'}
-            onClick={() => openAddDocumentContentDialog(addDocumentContent)}
+            onClick={() => changeDocumentDialog(addDocumentContent)}
             iconProps={{ name: 'plus-line' }}
           >
             {addButtonTitle}
@@ -283,6 +295,7 @@ Actions.propTypes = {
   rightButtonText: T.string,
   rightButtonType: T.string,
   rightButtonOnClick: T.func,
+  changeDocumentDialog: T.func,
 };
 
 Actions.defaultProps = {
@@ -293,6 +306,7 @@ Actions.defaultProps = {
   rightButtonText: null,
   rightButtonType: null,
   rightButtonOnClick: null,
+  changeDocumentDialog: null,
 };
 
 DocumentContentEditDialog.propTypes = {
@@ -304,15 +318,18 @@ DocumentContentEditDialog.propTypes = {
   addButtonTitle: T.string.isRequired,
   documentAttachmentsSelector: T.array,
   documentAttachmentsDispatch: T.func.isRequired,
-  openAddDocumentContentDialog: T.func.isRequired,
+  changeDocumentDialog: T.func,
   documentContactsDispatch: T.func.isRequired,
   documentContactsSelector: T.array,
+  changeDocumentContent: T.string.isRequired,
   addDocumentContent: T.string.isRequired,
+  editDocumentContactDispatch: T.func.isRequired,
 };
 
 DocumentContentEditDialog.defaultProps = {
   documentAttachmentsSelector: null,
   documentContactsSelector: null,
+  changeDocumentDialog: null,
 };
 
 export const mapStateToProps = createStructuredSelector({
@@ -324,6 +341,7 @@ export const mapDispatchToProps = (dispatch) => ({
   updateField: (form, field, newValue) => dispatch(change(form, field, newValue)),
   documentAttachmentsDispatch: (params) => dispatch(actions.getDocumentAttachments(params)),
   documentContactsDispatch: (params) => dispatch(actions.getDocumentContacts(params)),
+  editDocumentContactDispatch: (params) => dispatch(actions.getEditDocumentContact(params)),
 });
 
 const usingRouter = withRouter(DocumentContentEditDialog);

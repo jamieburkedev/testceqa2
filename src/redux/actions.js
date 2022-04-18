@@ -44,3 +44,9 @@ export const getDocumentAttachmentsSuccess = createAction(C.GET_DOCUMENT_ATTACHM
 
 export const getDocumentContacts = createAction(C.GET_DOCUMENT_CONTACTS);
 export const getDocumentContactsSuccess = createAction(C.GET_DOCUMENT_CONTACTS_SUCCESS);
+
+export const getEditDocumentContact = createAction(C.GET_EDIT_DOCUMENT_CONTACT);
+export const getEditDocumentContactSuccess = createAction(C.GET_EDIT_DOCUMENT_CONTACT_SUCCESS);
+
+export const getStates = createAction(C.GET_STATES);
+export const getStatesSuccess = createAction(C.GET_STATES_SUCCESS);
