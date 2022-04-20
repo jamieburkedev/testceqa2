@@ -16,6 +16,8 @@ export const initialState = {
   documentContacts: null,
   states: null,
   editDocumentContact: null,
+  regions: null,
+  editDocumentRegions: null,
 };
 
 const getExampleDataSuccess = (state, action) => ({
@@ -79,6 +81,16 @@ const getStatesSuccess = (state, action) => ({
   states: action.payload,
 });
 
+const getRegionsSuccess = (state, action) => ({
+  ...state,
+  regions: action.payload,
+});
+
+const getEditDocumentRegionsSuccess = (state, action) => ({
+  ...state,
+  editDocumentRegions: action.payload,
+});
+
 export default handleActions({
   [C.GET_EXAMPLE_DATA_SUCCESS]: getExampleDataSuccess,
   [C.GET_AUTH_SUCCESS]: getAuthSuccess,
@@ -92,4 +104,6 @@ export default handleActions({
   [C.GET_DOCUMENT_CONTACTS_SUCCESS]: getDocumentContactsSuccess,
   [C.GET_EDIT_DOCUMENT_CONTACT_SUCCESS]: getEditDocumentContactSuccess,
   [C.GET_STATES_SUCCESS]: getStatesSuccess,
+  [C.GET_REGIONS_SUCCESS]: getRegionsSuccess,
+  [C.GET_EDIT_DOCUMENT_REGIONS_SUCCESS]: getEditDocumentRegionsSuccess,
 }, initialState);

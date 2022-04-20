@@ -19,6 +19,7 @@ import dummyDocumentTypes from '../dummyData/documentTypes.json';
 import dummyDocuments from '../dummyData/documents.json';
 import dummyDocumentAttachments from '../dummyData/documentAttachments.json';
 import dummyStates from '../dummyData/states.json';
+import dummyRegions from '../dummyData/regions.json';
 
 const { EXAMPLE_API, AUTHENTICATION_TYPES } = window.config;
 
@@ -54,6 +55,16 @@ const dummyGetStatesAPI = () => {
 
 export function* getStates() {
   yield put(actions.getStatesSuccess(dummyGetStatesAPI()));
+}
+
+const dummyGetRegionsAPI = () => {
+  const regions = dummyRegions;
+
+  return regions;
+};
+
+export function* getRegions() {
+  yield put(actions.getRegionsSuccess(dummyGetRegionsAPI()));
 }
 
 const dummyGetMyDocumentsAPI = (input) => {
@@ -127,6 +138,21 @@ export function* getDocumentContacts(input) {
 
 export function* getEditDocumentContact(input) {
   yield put(actions.getEditDocumentContactSuccess(input.payload));
+}
+
+const dummyGetEditDocumentRegionsAPI = (input) => {
+  const foundProject = dummyDocuments.find((x) => x.project.id === Number(input.projectId));
+  if (foundProject) {
+    if (foundProject.id === Number(input.documentId)) {
+      return foundProject.regions;
+    }
+  }
+
+  return null;
+};
+
+export function* getEditDocumentRegions(input) {
+  yield put(actions.getEditDocumentRegionsSuccess(dummyGetEditDocumentRegionsAPI(input.payload)));
 }
 
 export function* appMsalToken(input) {
@@ -248,6 +274,7 @@ export function* initApp(input) {
     yield getOrganizations();
     yield getDocumentTypes();
     yield getStates();
+    yield getRegions();
   }
 }
 
@@ -267,5 +294,7 @@ export default function* exampleSaga() {
     takeEvery(C.GET_DOCUMENT_CONTACTS, withAsync(getDocumentContacts)),
     takeEvery(C.GET_EDIT_DOCUMENT_CONTACT, withAsync(getEditDocumentContact)),
     takeEvery(C.GET_STATES, withAsync(getStates)),
+    takeEvery(C.GET_REGIONS, withAsync(getRegions)),
+    takeEvery(C.GET_EDIT_DOCUMENT_REGIONS, withAsync(getEditDocumentRegions)),
   ]);
 }

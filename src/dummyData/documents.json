@@ -102,6 +102,12 @@
                 
             }
         ],
+        "regions": [
+            {
+                "id": 6,
+                "name": "Statewide"
+            }
+        ],
         "documentDescription": "The document description",
         "attachmentsCount": 4,
         "contactsCount": 2,

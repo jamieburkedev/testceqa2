@@ -1,0 +1,10 @@
+[
+    {"value":"1", "label" :"Citywide"},
+    {"value":"2", "label" :"Countywide"},
+    {"value":"3", "label" :"San Francisco Bay Area"},
+    {"value":"4", "label" :"Northern California"},
+    {"value":"5", "label" :"Southern California"},
+    {"value":"6", "label" :"Statewide"},
+    {"value":"7", "label" :"Nationwide"},
+    {"value":"8", "label" :"Unincorporated"}    
+]

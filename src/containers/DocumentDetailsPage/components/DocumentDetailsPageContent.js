@@ -18,6 +18,7 @@ import DocumentDetailsDialog from './DocumentDetailsDialog';
 import DocumentAttachmentsAddDialog from './DocumentAttachmentsAddDialog';
 import DocumentContentEditDialog from './DocumentContentEditDialog';
 import DocumentContactDialog from './DocumentContactDialog';
+import DocumentRegionDialog from './DocumentRegionDialog';
 import rules from './rules.json';
 
 export const DocumentDetailsPageContent = (props) => {
@@ -399,6 +400,10 @@ export const DocumentDetailsPageContent = (props) => {
     setDocumentContentDialogState('ADD_CONTACT');
   };
 
+  const openEditDocumentRegionDialog = () => {
+    setDocumentContentDialogState('EDIT_REGIONS');
+  };
+
   const renderDetails = () => {
     if (documentSelector) {
       return (
@@ -411,7 +416,7 @@ export const DocumentDetailsPageContent = (props) => {
             <hr />
             {documentWidget('Contacts', 'Contacts are ...', documentSelector.contactsCount, 'editContacts', 'Edit', openEditDocumentContactsDialog, 'addContacts', 'Add', openAddDocumentContactsDialog)}
             <hr />
-            {documentWidget('Regions', 'Regions are ...', documentSelector.regionsCount, 'editRegions', 'Edit', editLeft, 'addRegions', 'Add', editRight)}
+            {documentWidget('Regions', 'Regions are ...', documentSelector.regionsCount, 'editRegions', 'Edit', openEditDocumentRegionDialog)}
             <hr />
             {documentWidget('Counties', 'Counties are ...', documentSelector.countiesCount, 'editCounties', 'Edit', editLeft, 'addCounties', 'Add', editRight)}
             <hr />
@@ -466,6 +471,10 @@ export const DocumentDetailsPageContent = (props) => {
 
     if (mode === 'ADD_CONTACT') {
       setDocumentContentDialogState('ADD_CONTACT');
+    }
+
+    if (mode === 'EDIT_REGIONS') {
+      setDocumentContentDialogState('EDIT_REGIONS');
     }
   };
 
@@ -537,6 +546,17 @@ export const DocumentDetailsPageContent = (props) => {
         <DocumentContactDialog
           type={documentContentDialogState}
           display
+          closeDialog={closeDialog}
+        />
+      );
+    }
+
+    if (documentContentDialogState === 'EDIT_REGIONS') {
+      return (
+        <DocumentRegionDialog
+          type={documentContentDialogState}
+          display
+          details={documentSelector}
           closeDialog={closeDialog}
         />
       );

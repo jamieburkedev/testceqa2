@@ -50,3 +50,9 @@ export const getEditDocumentContactSuccess = createAction(C.GET_EDIT_DOCUMENT_CO
 
 export const getStates = createAction(C.GET_STATES);
 export const getStatesSuccess = createAction(C.GET_STATES_SUCCESS);
+
+export const getRegions = createAction(C.GET_REGIONS);
+export const getRegionsSuccess = createAction(C.GET_REGIONS_SUCCESS);
+
+export const getEditDocumentRegions = createAction(C.GET_EDIT_DOCUMENT_REGIONS);
+export const getEditDocumentRegionsSuccess = createAction(C.GET_EDIT_DOCUMENT_REGIONS_SUCCESS);

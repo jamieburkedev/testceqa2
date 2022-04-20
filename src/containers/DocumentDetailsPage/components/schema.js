@@ -54,4 +54,11 @@ const contact = {
   },
 };
 
-export default { contact };
+const region = {
+  region: {
+    name: 'regions',
+    label: 'Regions: (Select all that apply)',
+  },
+};
+
+export default { contact, region };
