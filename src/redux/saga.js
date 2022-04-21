@@ -20,6 +20,7 @@ import dummyDocuments from '../dummyData/documents.json';
 import dummyDocumentAttachments from '../dummyData/documentAttachments.json';
 import dummyStates from '../dummyData/states.json';
 import dummyRegions from '../dummyData/regions.json';
+import dummyCounties from '../dummyData/counties.json';
 
 const { EXAMPLE_API, AUTHENTICATION_TYPES } = window.config;
 
@@ -65,6 +66,16 @@ const dummyGetRegionsAPI = () => {
 
 export function* getRegions() {
   yield put(actions.getRegionsSuccess(dummyGetRegionsAPI()));
+}
+
+const dummyGetCountiesAPI = () => {
+  const counties = dummyCounties;
+
+  return counties;
+};
+
+export function* getCounties() {
+  yield put(actions.getCountiesSuccess(dummyGetCountiesAPI()));
 }
 
 const dummyGetMyDocumentsAPI = (input) => {
@@ -129,7 +140,7 @@ const dummyGetDocumentContactsAPI = (input) => {
     }
   }
 
-  return null;
+  return [];
 };
 
 export function* getDocumentContacts(input) {
@@ -148,11 +159,26 @@ const dummyGetEditDocumentRegionsAPI = (input) => {
     }
   }
 
-  return null;
+  return [];
 };
 
 export function* getEditDocumentRegions(input) {
   yield put(actions.getEditDocumentRegionsSuccess(dummyGetEditDocumentRegionsAPI(input.payload)));
+}
+
+const dummyGetEditDocumentCountiesAPI = (input) => {
+  const foundProject = dummyDocuments.find((x) => x.project.id === Number(input.projectId));
+  if (foundProject) {
+    if (foundProject.id === Number(input.documentId)) {
+      return foundProject.counties;
+    }
+  }
+
+  return [];
+};
+
+export function* getEditDocumentCounties(input) {
+  yield put(actions.getEditDocumentCountiesSuccess(dummyGetEditDocumentCountiesAPI(input.payload)));
 }
 
 export function* appMsalToken(input) {
@@ -275,6 +301,7 @@ export function* initApp(input) {
     yield getDocumentTypes();
     yield getStates();
     yield getRegions();
+    yield getCounties();
   }
 }
 
@@ -296,5 +323,7 @@ export default function* exampleSaga() {
     takeEvery(C.GET_STATES, withAsync(getStates)),
     takeEvery(C.GET_REGIONS, withAsync(getRegions)),
     takeEvery(C.GET_EDIT_DOCUMENT_REGIONS, withAsync(getEditDocumentRegions)),
+    takeEvery(C.GET_COUNTIES, withAsync(getCounties)),
+    takeEvery(C.GET_EDIT_DOCUMENT_COUNTIES, withAsync(getEditDocumentCounties)),
   ]);
 }

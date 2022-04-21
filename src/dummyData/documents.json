@@ -108,11 +108,21 @@
                 "name": "Statewide"
             }
         ],
+        "counties": [
+            {
+                "id": 5,
+                "name": "Calaveras"
+            },
+            {
+                "id": 34,
+                "name": "Sacramento"
+            }
+        ],
         "documentDescription": "The document description",
         "attachmentsCount": 4,
         "contactsCount": 2,
         "regionsCount": 1,
-        "countiesCount": 1,
+        "countiesCount": 2,
         "citiesCount": 1,
         "localActionCount": 4,
         "projectIssuesCount": 28,

@@ -19,6 +19,7 @@ import DocumentAttachmentsAddDialog from './DocumentAttachmentsAddDialog';
 import DocumentContentEditDialog from './DocumentContentEditDialog';
 import DocumentContactDialog from './DocumentContactDialog';
 import DocumentRegionDialog from './DocumentRegionDialog';
+import DocumentCountyDialog from './DocumentCountyDialog';
 import rules from './rules.json';
 
 export const DocumentDetailsPageContent = (props) => {
@@ -404,6 +405,10 @@ export const DocumentDetailsPageContent = (props) => {
     setDocumentContentDialogState('EDIT_REGIONS');
   };
 
+  const openEditDocumentCountyDialog = () => {
+    setDocumentContentDialogState('EDIT_COUNTIES');
+  };
+
   const renderDetails = () => {
     if (documentSelector) {
       return (
@@ -418,7 +423,7 @@ export const DocumentDetailsPageContent = (props) => {
             <hr />
             {documentWidget('Regions', 'Regions are ...', documentSelector.regionsCount, 'editRegions', 'Edit', openEditDocumentRegionDialog)}
             <hr />
-            {documentWidget('Counties', 'Counties are ...', documentSelector.countiesCount, 'editCounties', 'Edit', editLeft, 'addCounties', 'Add', editRight)}
+            {documentWidget('Counties', 'Counties are ...', documentSelector.countiesCount, 'editCounties', 'Edit', openEditDocumentCountyDialog)}
             <hr />
             {documentWidget('Cities', 'Cities are ...', documentSelector.citiesCount, 'editCities', 'Edit', editLeft, 'addCities', 'Add', editRight)}
             <hr />
@@ -554,6 +559,17 @@ export const DocumentDetailsPageContent = (props) => {
     if (documentContentDialogState === 'EDIT_REGIONS') {
       return (
         <DocumentRegionDialog
+          type={documentContentDialogState}
+          display
+          details={documentSelector}
+          closeDialog={closeDialog}
+        />
+      );
+    }
+
+    if (documentContentDialogState === 'EDIT_COUNTIES') {
+      return (
+        <DocumentCountyDialog
           type={documentContentDialogState}
           display
           details={documentSelector}

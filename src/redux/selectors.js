@@ -17,6 +17,8 @@ export const selectEditDocumentContact = (state) => selectDomain(state).editDocu
 export const selectStates = (state) => selectDomain(state).states;
 export const selectRegions = (state) => selectDomain(state).regions;
 export const selectEditDocumentRegions = (state) => selectDomain(state).editDocumentRegions;
+export const selectCounties = (state) => selectDomain(state).counties;
+export const selectEditDocumentCounties = (state) => selectDomain(state).editDocumentCounties;
 
 export const getExampleData = () => createSelector(
   selectExampleData,
@@ -91,4 +93,14 @@ export const getRegions = () => createSelector(
 export const getEditDocumentRegions = () => createSelector(
   selectEditDocumentRegions,
   (editDocumentContact) => editDocumentContact,
+);
+
+export const getCounties = () => createSelector(
+  selectCounties,
+  (counties) => counties,
+);
+
+export const getEditDocumentCounties = () => createSelector(
+  selectEditDocumentCounties,
+  (editDocumentCounty) => editDocumentCounty,
 );

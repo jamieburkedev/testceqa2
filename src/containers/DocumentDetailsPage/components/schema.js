@@ -61,4 +61,11 @@ const region = {
   },
 };
 
-export default { contact, region };
+const county = {
+  county: {
+    name: 'counties',
+    label: 'Counties: (Select all that apply)',
+  },
+};
+
+export default { contact, region, county };
