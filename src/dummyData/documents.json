@@ -111,11 +111,18 @@
         "counties": [
             {
                 "id": 5,
-                "name": "Calaveras"
+                "name": "Calaveras",
+                "cities" : [
+                    {"value": 2, "label": "Murphys"}
+                ]
+                
             },
             {
                 "id": 34,
-                "name": "Sacramento"
+                "name": "Sacramento",
+                "cities" : [
+                    { "value": 2, "label" : "Elk Grove" }
+                ]
             }
         ],
         "documentDescription": "The document description",
@@ -123,7 +130,7 @@
         "contactsCount": 2,
         "regionsCount": 1,
         "countiesCount": 2,
-        "citiesCount": 1,
+        "citiesCount": 2,
         "localActionCount": 4,
         "projectIssuesCount": 28,
         "reviewAgenciesCount": 19,

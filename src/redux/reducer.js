@@ -20,6 +20,7 @@ export const initialState = {
   editDocumentRegions: null,
   counties: null,
   editDocumentCounties: null,
+  cities: null,
 };
 
 const getExampleDataSuccess = (state, action) => ({
@@ -103,6 +104,11 @@ const getEditDocumentCountiesSuccess = (state, action) => ({
   editDocumentCounties: action.payload,
 });
 
+const getCitiesSuccess = (state, action) => ({
+  ...state,
+  cities: action.payload,
+});
+
 export default handleActions({
   [C.GET_EXAMPLE_DATA_SUCCESS]: getExampleDataSuccess,
   [C.GET_AUTH_SUCCESS]: getAuthSuccess,
@@ -120,4 +126,5 @@ export default handleActions({
   [C.GET_EDIT_DOCUMENT_REGIONS_SUCCESS]: getEditDocumentRegionsSuccess,
   [C.GET_COUNTIES_SUCCESS]: getCountiesSuccess,
   [C.GET_EDIT_DOCUMENT_COUNTIES_SUCCESS]: getEditDocumentCountiesSuccess,
+  [C.GET_CITIES_SUCCESS]: getCitiesSuccess,
 }, initialState);

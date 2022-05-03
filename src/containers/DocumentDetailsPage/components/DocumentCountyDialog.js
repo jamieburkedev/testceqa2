@@ -9,16 +9,45 @@ import * as selectors from 'redux/selectors';
 import * as actions from 'redux/actions';
 import InfoSharpIcon from '@mui/icons-material/InfoSharp';
 import { Grid } from '@mui/material';
+import { getFormValues, formValueSelector } from 'redux-form';
 import schema from './schema';
+
+const DisplayCities = ({ counties, cities }) => {
+  const citiesList = [];
+
+  if (counties !== null && counties.length > 0) {
+    counties.forEach((county) => {
+      const countyId = Number(county.value);
+
+      const city = (
+        <div className={'col-md-6'} key={Number(county.value) - 1}>
+          <FieldReactSelect
+            name={`countyCityId-${countyId}`}
+            label={county.label}
+            isMulti
+            options={cities[countyId - 1].cities}
+            menuPlacement={'top'}
+            styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
+          />
+        </div>
+      );
+      citiesList.push(city);
+    });
+  }
+
+  return citiesList;
+};
 
 export const DocumentCountyDialog = (props) => {
   const {
     display,
     closeDialog,
     countiesSelector,
+    citiesSelector,
     editDocumentCountiesSelector,
     editDocumentCountiesDispatch,
     details,
+    formValues,
   } = props;
 
   // const { region } = schema;
@@ -43,6 +72,10 @@ export const DocumentCountyDialog = (props) => {
   if (editDocumentCountiesSelector && editDocumentCountiesSelector.length > 0) {
     editDocumentCountiesSelector.forEach((county) => {
       counties.push({ value: county.id.toString(), label: county.name });
+
+      if (county.cities && county.cities.length > 0) {
+        initialValues[`countyCityId-${county.id}`] = county.cities;
+      }
     });
     initialValues.counties = counties;
   }
@@ -57,10 +90,17 @@ export const DocumentCountyDialog = (props) => {
     console.log('call saga to update counties');
   };
 
+  // if (formValues && formValues.counties && formValues.counties.length > 0) {
+  //   console.log(formValues.counties);
+  //   if (formValues.counties.find((county) => county.value === '34')) {
+  //     console.log('Sacramento');
+  //   }
+  // }
+
   return (
     <Dialog
       open={open}
-      maxWidth={'sm'}
+      maxWidth={'lg'}
       style={{ zIndex: 3000 }}
       fullWidth
       id={'dialogId'}
@@ -78,15 +118,23 @@ export const DocumentCountyDialog = (props) => {
               />
             </Grid>
             <Grid item>
-              <h1>Edit Counties</h1>
+              <h1>Edit Counties and Cities</h1>
             </Grid>
           </Grid>
+          <h2>Counties</h2>
           <FieldReactSelect
             {...schema.county.county}
             isMulti
             options={countiesSelector}
             styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
           />
+          {formValues && formValues.counties && formValues.counties.length > 0 ? <h2>Cities</h2> : null}
+          <div className={'row'}>
+            <DisplayCities
+              counties={formValues != null ? formValues.counties : []}
+              cities={citiesSelector}
+            />
+          </div>
           <ButtonRow style={{ textAlign: 'right' }}>
             <Button
               className={'btn-custom-teal-outline'}
@@ -113,6 +161,7 @@ DocumentCountyDialog.propTypes = {
   display: T.bool.isRequired,
   closeDialog: T.func.isRequired,
   countiesSelector: T.array,
+  citiesSelector: T.array,
   editDocumentCountiesSelector: T.array,
   editDocumentCountiesDispatch: T.func.isRequired,
   details: T.object.isRequired,
@@ -120,12 +169,15 @@ DocumentCountyDialog.propTypes = {
 
 DocumentCountyDialog.defaultProps = {
   countiesSelector: null,
+  citiesSelector: null,
   editDocumentCountiesSelector: null,
 };
 
 export const mapStateToProps = createStructuredSelector({
   editDocumentCountiesSelector: selectors.getEditDocumentCounties(),
   countiesSelector: selectors.getCounties(),
+  citiesSelector: selectors.getCities(),
+  formValues: getFormValues('documentCountiesDialog'),
 });
 
 export const mapDispatchToProps = (dispatch) => ({

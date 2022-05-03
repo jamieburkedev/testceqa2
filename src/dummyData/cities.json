@@ -1,0 +1,857 @@
+[
+	{
+		"countyId": 1,
+		"countyName": "Alameda",
+		"cities": [
+			{ "value" : 1, "label": "Alameda" },
+			{ "value" : 2, "label": "Albany" },
+			{ "value" : 3, "label": "Berkeley" },
+			{ "value" : 4, "label": "Dublin" },
+			{ "value" : 5, "label": "Emeryville" },
+			{ "value" : 6, "label": "Fremont" },
+			{ "value" : 7, "label": "Hayward" },
+			{ "value" : 8, "label": "Livermore" },
+			{ "value" : 9, "label": "Newark" },
+			{ "value" : 10, "label": "Oakland" },
+			{ "value" : 11, "label": "Piedmont" },
+			{ "value" : 12, "label": "Pleasanton" },
+			{ "value" : 13, "label": "San Leandro" },
+			{ "value" : 14, "label": "Union City" }
+		]
+	},
+	{
+		"countyId": 2,
+		"countyName": "Alpine",
+		"cities": [		
+		]
+	},
+	{
+		"countyId": 3,
+		"countyName": "Amador",
+		"cities": [
+			{ "value" : 1, "label": "Amador City" },
+			{ "value" : 2, "label": "Ione" },
+			{ "value" : 3, "label": "Jackson" },
+			{ "value" : 4, "label": "Plymouth" },
+			{ "value" : 5, "label": "Sutter Creek" }	
+		]
+	},
+	{
+		"countyId": 4,
+		"countyName": "Butte",
+		"cities": [
+			{ "value": 1, "label" : "Biggs" },
+			{ "value": 2, "label" : "Chico" },
+			{ "value": 3, "label" : "Gridley" },
+			{ "value": 4, "label" : "Oroville" },
+			{ "value": 5, "label" : "Paradise" }
+		]
+	},
+	{
+		"countyId": 5,
+		"countyName": "Calaveras",
+		"cities": [
+			{ "value": 1, "label": "Angels Camp" },
+			{ "value": 2, "label": "Murphys" }		
+		]
+	},
+	{
+		"countyId": 6,
+		"countyName": "Colusa",
+		"cities": [
+			{ "value": 1, "label": "Colusa" },
+			{ "value": 2, "label": "Williams" }
+		]
+	},
+	{
+		"countyId": 7,
+		"countyName": "Contra Costa",
+		"cities": [
+			{ "value": 20, "label": "Alamo" },
+			{ "value": 1, "label": "Antioch" },
+			{ "value": 2, "label": "Brentwood" },
+			{ "value": 21, "label": "Byron" },
+			{ "value": 3, "label": "Clayton" },
+			{ "value": 4, "label": "Concord" },
+			{ "value": 5, "label": "Danville" },
+			{ "value": 6, "label": "El Cerrito" },
+			{ "value": 7, "label": "Hercules" },
+			{ "value": 8, "label": "Lafayette" },
+			{ "value": 9, "label": "Martinez" },
+			{ "value": 10, "label": "Moraga" },
+			{ "value": 11, "label": "Oakley" },
+			{ "value": 12, "label": "Orinda" },
+			{ "value": 13, "label": "Pinole" },
+			{ "value": 14, "label": "Pittsburg" },
+			{ "value": 15, "label": "Pleasant Hill" },
+			{ "value": 16, "label": "Richmond" },
+			{ "value": 17, "label": "San Pablo" },
+			{ "value": 18, "label": "San Ramon" },
+			{ "value": 19, "label": "Walnut Creek" }	
+		]
+	},
+	{
+		"countyId": 8,
+		"countyName": "Del Norte",
+		"cities": [
+			{ "value" :1, "label": "Crescent City" }		
+		]
+	},
+	{
+		"countyId": 9,
+		"countyName": "El Dorado",
+		"cities": [
+			{ "value": 3, "label" : "Diamond Springs" },
+			{ "value": 1, "label" : "Placerville" },
+			{ "value": 2, "label" : "South Lake Tahoe" }		
+		]
+	},	{
+		"countyId": 10,
+		"countyName": "",
+		"cities": [
+			{ "value": 1, "label" : "Clovis" },
+			{ "value": 2, "label" : "Coalinga" },
+			{ "value": 3, "label" : "Firebaugh" },
+			{ "value": 4, "label" : "Fowler" },
+			{ "value": 5, "label" : "Fresno" },
+			{ "value": 6, "label" : "Huron" },
+			{ "value": 7, "label" : "Kerman" },
+			{ "value": 8, "label" : "Kingsburg" },
+			{ "value": 9, "label" : "Mendota" },
+			{ "value": 10, "label" : "Orange Cove" },
+			{ "value": 11, "label" : "Parlier" },
+			{ "value": 12, "label" : "Reedley" },
+			{ "value": 13, "label" : "San Joaquin" },
+			{ "value": 14, "label" : "Sanger" },
+			{ "value": 15, "label" : "Selma" }		
+		]
+	},	{
+		"countyId": 11,
+		"countyName": "Glenn",
+		"cities": [
+			{ "value": 1, "label" : "Orland" },
+			{ "value": 2, "label" : "Willows" }				
+		]
+	},
+	{
+		"countyId": 12,
+		"countyName": "Humboldt",
+		"cities": [
+			{ "value": 1, "label" : "Arcata" },
+			{ "value": 2, "label" : "Blue Lake" },
+			{ "value": 3, "label" : "Eureka" },
+			{ "value": 4, "label" : "Ferndale" },
+			{ "value": 5, "label" : "Fortuna" },
+			{ "value": 6, "label" : "Rio Dell" },
+			{ "value": 7, "label" : "Trinidad" }		
+		]
+	},
+	{
+		"countyId": 13,
+		"countyName": "Imperial",
+		"cities": [
+			{ "value": 1, "label" : "Brawley" },
+			{ "value": 2, "label" : "Calexico" },
+			{ "value": 3, "label" : "Calipatria" },
+			{ "value": 4, "label" : "El Centro" },
+			{ "value": 5, "label" : "Holtville" },
+			{ "value": 6, "label" : "Imperial" },
+			{ "value": 7, "label" : "Westmorland" }		
+		]
+	},
+	{
+		"countyId": 14,
+		"countyName": "Inyo",
+		"cities": [
+			{ "value": 1, "label" : "Bishop" }
+		]
+	},
+	{
+		"countyId": 15,
+		"countyName": "Kern",
+		"cities": [
+			{ "value": 1, "label" : "Arvin" },
+			{ "value": 2, "label" : "Bakersfield" },
+			{ "value": 3, "label" : "California City" },
+			{ "value": 4, "label" : "Delano" },
+			{ "value": 14, "label" : "Kettleman" },
+			{ "value": 12, "label" : "Lamont" },
+			{ "value": 5, "label" : "Maricopa" },
+			{ "value": 6, "label" : "McFarland" },
+			{ "value": 13, "label" : "Mojave" },
+			{ "value": 7, "label" : "Ridgecrest" },
+			{ "value": 8, "label" : "Shafter" },
+			{ "value": 9, "label" : "Taft" },
+			{ "value": 10, "label" : "Tehachapi" },
+			{ "value": 11, "label" : "Wasco" }
+		]
+	},
+	{
+		"countyId": 16,
+		"countyName": "Kings",
+		"cities": [
+			{ "value": 1, "label" : "Avenal" },
+			{ "value": 2, "label" : "Corcoran" },
+			{ "value": 3, "label" : "Hanford" },
+			{ "value": 4, "label" : "Lemoore" }
+		]
+	},
+	{
+		"countyId": 17,
+		"countyName": "Lake",
+		"cities": [
+			{ "value": 1, "label" : "Clearlake" },
+			{ "value": 2, "label" : "Lakeport" }
+		]
+	},
+	{
+		"countyId": 18,
+		"countyName": "Lassen",
+		"cities": [
+			{ "value": 1, "label" : "Susanville" }
+		]
+	},
+	{
+		"countyId": 19,
+		"countyName": "Los Angeles",
+		"cities": [
+			{ "value": 1, "label" : "Agoura Hills" },
+			{ "value": 2, "label" : "Alhambra" },
+			{ "value": 3, "label" : "Arcadia" },
+			{ "value": 4, "label" : "Artesia" },
+			{ "value": 5, "label" : "Avalon" },
+			{ "value": 6, "label" : "Azusa" },
+			{ "value": 7, "label" : "Baldwin Park" },
+			{ "value": 8, "label" : "Bell" },
+			{ "value": 9, "label" : "Bell Gardens" },
+			{ "value": 10, "label" : "Bellflower" },
+			{ "value": 11, "label" : "Beverly Hills" },
+			{ "value": 12, "label" : "Bradbury" },
+			{ "value": 13, "label" : "Burbank" },
+			{ "value": 14, "label" : "Calabasas" },
+			{ "value": 15, "label" : "Carson" },
+			{ "value": 16, "label" : "Cerritos" },
+			{ "value": 17, "label" : "Claremont" },
+			{ "value": 18, "label" : "Commerce" },
+			{ "value": 19, "label" : "Compton" },
+			{ "value": 20, "label" : "Covina" },
+			{ "value": 21, "label" : "Cudahy" },
+			{ "value": 22, "label" : "Culver City" },
+			{ "value": 23, "label" : "Diamond Bar" },
+			{ "value": 24, "label" : "Downey" },
+			{ "value": 25, "label" : "Duarte" },
+			{ "value": 26, "label" : "El Monte" },
+			{ "value": 27, "label" : "El Segundo" },
+			{ "value": 28, "label" : "Gardena" },
+			{ "value": 29, "label" : "Glendale" },
+			{ "value": 30, "label" : "Glendora" },
+			{ "value": 89, "label" : "Gorman" },
+			{ "value": 31, "label" : "Hawaiian Gardens" },
+			{ "value": 32, "label" : "Hawthorne" },
+			{ "value": 33, "label" : "Hermosa Beach" },
+			{ "value": 34, "label" : "Hidden Hills" },
+			{ "value": 35, "label" : "Huntington Park" },
+			{ "value": 36, "label" : "Industry" },
+			{ "value": 37, "label" : "Inglewood" },
+			{ "value": 38, "label" : "Irwindale" },
+			{ "value": 39, "label" : "La Cañada Flintridge" },
+			{ "value": 90, "label" : "La Canada-Flintridge" },
+			{ "value": 40, "label" : "La Habra Heights" },
+			{ "value": 41, "label" : "La Mirada" },
+			{ "value": 42, "label" : "La Puente" },
+			{ "value": 43, "label" : "La Verne" },
+			{ "value": 44, "label" : "Lakewood" },
+			{ "value": 45, "label" : "Lancaster" },
+			{ "value": 46, "label" : "Lawndale" },
+			{ "value": 47, "label" : "Lomita" },
+			{ "value": 48, "label" : "Long Beach" },
+			{ "value": 49, "label" : "Los Angeles" },
+			{ "value": 50, "label" : "Lynwood" },
+			{ "value": 51, "label" : "Malibu" },
+			{ "value": 91, "label" : "Manhattan" },
+			{ "value": 52, "label" : "Manhattan Beach" },
+			{ "value": 53, "label" : "Maywood" },
+			{ "value": 54, "label" : "Monrovia" },
+			{ "value": 55, "label" : "Montebello" },
+			{ "value": 56, "label" : "Monterey Park" },
+			{ "value": 57, "label" : "Norwalk" },
+			{ "value": 58, "label" : "Palmdale" },
+			{ "value": 59, "label" : "Palos Verdes Estates" },
+			{ "value": 60, "label" : "Paramount" },
+			{ "value": 61, "label" : "Pasadena" },
+			{ "value": 62, "label" : "Pico Rivera" },
+			{ "value": 63, "label" : "Pomona" },
+			{ "value": 64, "label" : "Rancho Palos Verdes" },
+			{ "value": 65, "label" : "Redondo Beach" },
+			{ "value": 66, "label" : "Rolling Hills" },
+			{ "value": 67, "label" : "Rolling Hills Estates" },
+			{ "value": 68, "label" : "Rosemead" },
+			{ "value": 69, "label" : "San Dimas" },
+			{ "value": 70, "label" : "San Fernando" },
+			{ "value": 71, "label" : "San Gabriel" },
+			{ "value": 72, "label" : "San Marino" },
+			{ "value": 73, "label" : "Santa Clarita" },
+			{ "value": 74, "label" : "Santa Fe Springs" },
+			{ "value": 75, "label" : "Santa Monica" },
+			{ "value": 76, "label" : "Sierra Madre" },
+			{ "value": 77, "label" : "Signal Hill" },
+			{ "value": 78, "label" : "South El Monte" },
+			{ "value": 79, "label" : "South Gate" },
+			{ "value": 80, "label" : "South Pasadena" },
+			{ "value": 81, "label" : "Temple City" },
+			{ "value": 82, "label" : "Torrance" },
+			{ "value": 92, "label" : "Van Nuys" },
+			{ "value": 83, "label" : "Vernon" },
+			{ "value": 84, "label" : "Walnut" },
+			{ "value": 85, "label" : "West Covina" },
+			{ "value": 86, "label" : "West Hollywood" },
+			{ "value": 87, "label" : "Westlake Village" },
+			{ "value": 88, "label" : "Whittier" }
+		]
+	},
+	{
+		"countyId": 20,
+		"countyName": "Madera",
+		"cities": [
+			{ "value": 1, "label" : "Chowchilla" },
+			{ "value": 2, "label" : "Madera" }
+		]
+	},
+	{
+		"countyId": 21,
+		"countyName": "Marin",
+		"cities": [
+			{ "value": 1, "label" : "Belvedere" },
+			{ "value": 2, "label" : "Corte Madera" },
+			{ "value": 3, "label" : "Fairfax" },
+			{ "value": 4, "label" : "Larkspur" },
+			{ "value": 5, "label" : "Mill Valley" },
+			{ "value": 6, "label" : "Novato" },
+			{ "value": 7, "label" : "Ross" },
+			{ "value": 8, "label" : "San Anselmo" },
+			{ "value": 9, "label" : "San Rafael" },
+			{ "value": 10, "label" : "Sausalito" },
+			{ "value": 11, "label" : "Tiburon" }
+		]
+	},
+	{
+		"countyId": 22,
+		"countyName": "Mariposa",
+		"cities": [
+		]
+	},
+	{
+		"countyId": 23,
+		"countyName": "Mendocino",
+		"cities": [
+			{ "value": 5, "label" : "Booneville" },
+			{ "value": 6, "label" : "Covelo" },
+			{ "value": 1, "label" : "Fort Bragg" },
+			{ "value": 2, "label" : "Point Arena" },
+			{ "value": 3, "label" : "Ukiah" },
+			{ "value": 4, "label" : "Willits" }
+		]
+	},
+	{
+		"countyId": 24,
+		"countyName": "Merced",
+		"cities": [
+			{ "value": 1, "label" : "Atwater" },
+			{ "value": 2, "label" : "Dos Palos" },
+			{ "value": 3, "label" : "Gustine" },
+			{ "value": 4, "label" : "Livingston" },
+			{ "value": 5, "label" : "Los Banos" },
+			{ "value": 6, "label" : "Merced" }
+		]
+	},
+	{
+		"countyId": 25,
+		"countyName": "Modoc",
+		"cities": [
+			{ "value": 1, "label" : "Alturas" }
+		]
+	},
+	{
+		"countyId": 26,
+		"countyName": "Mono",
+		"cities": [
+			{ "value": 1, "label" : "Mammoth Lakes" }
+		]
+	},
+	{
+		"countyId": 27,
+		"countyName": "Monterey",
+		"cities": [
+			{ "value": 1, "label" : "Carmel-by-the-Sea" },
+			{ "value": 2, "label" : "Del Rey Oaks" },
+			{ "value": 3, "label" : "Gonzales" },
+			{ "value": 4, "label" : "Greenfield" },
+			{ "value": 5, "label" : "King City" },
+			{ "value": 6, "label" : "Marina" },
+			{ "value": 7, "label" : "Monterey" },
+			{ "value": 8, "label" : "Pacific Grove" },
+			{ "value": 9, "label" : "Salinas" },
+			{ "value": 10, "label" : "Sand City" },
+			{ "value": 11, "label" : "Seaside" },
+			{ "value": 12, "label" : "Soledad" }
+		]
+	},
+	{
+		"countyId": 28,
+		"countyName": "Napa",
+		"cities": [
+			{ "value": 1, "label" : "American Canyon" },
+			{ "value": 2, "label" : "Calistoga" },
+			{ "value": 3, "label" : "Napa" },
+			{ "value": 4, "label" : "St. Helena" },
+			{ "value": 5, "label" : "Yountville" }
+		]
+	},
+	{
+		"countyId": 29,
+		"countyName": "Nevada",
+		"cities": [
+			{ "value": 1, "label" : "Grass Valley" },
+			{ "value": 2, "label" : "Nevada City" },
+			{ "value": 3, "label" : "Truckee" }
+		]
+	},
+	{
+		"countyId": 30,
+		"countyName": "Orange",
+		"cities": [
+			{ "value": 1, "label" : "Aliso Viejo" },
+			{ "value": 2, "label" : "Anaheim" },
+			{ "value": 3, "label" : "Brea" },
+			{ "value": 4, "label" : "Buena Park" },
+			{ "value": 5, "label" : "Costa Mesa" },
+			{ "value": 6, "label" : "Cypress" },
+			{ "value": 7, "label" : "Dana Point" },
+			{ "value": 8, "label" : "Fountain Valley" },
+			{ "value": 9, "label" : "Fullerton" },
+			{ "value": 10, "label" : "Garden Grove" },
+			{ "value": 11, "label" : "Huntington Beach" },
+			{ "value": 12, "label" : "Irvine" },
+			{ "value": 13, "label" : "La Habra" },
+			{ "value": 14, "label" : "La Palma" },
+			{ "value": 15, "label" : "Laguna Beach" },
+			{ "value": 16, "label" : "Laguna Hills" },
+			{ "value": 17, "label" : "Laguna Niguel" },
+			{ "value": 18, "label" : "Laguna Woods" },
+			{ "value": 19, "label" : "Lake Forest" },
+			{ "value": 20, "label" : "Los Alamitos" },
+			{ "value": 21, "label" : "Mission Viejo" },
+			{ "value": 22, "label" : "Newport Beach" },
+			{ "value": 23, "label" : "Orange" },
+			{ "value": 24, "label" : "Placentia" },
+			{ "value": 25, "label" : "Rancho Santa Margarita" },
+			{ "value": 26, "label" : "San Clemente" },
+			{ "value": 27, "label" : "San Juan Capistrano" },
+			{ "value": 28, "label" : "Santa Ana" },
+			{ "value": 29, "label" : "Seal Beach" },
+			{ "value": 30, "label" : "Stanton" },
+			{ "value": 31, "label" : "Tustin" },
+			{ "value": 32, "label" : "Villa Park" },
+			{ "value": 33, "label" : "Westminster" },
+			{ "value": 34, "label" : "Yorba Linda" }
+		]
+	},
+	{
+		"countyId": 31,
+		"countyName": "Placer",
+		"cities": [
+			{ "value": 1, "label" : "Auburn" },
+			{ "value": 2, "label" : "Colfax" },
+			{ "value": 3, "label" : "Lincoln" },
+			{ "value": 4, "label" : "Loomis" },
+			{ "value": 7, "label" : "Olympic Valley" },
+			{ "value": 5, "label" : "Rocklin" },
+			{ "value": 6, "label" : "Roseville" }		
+		]
+	},
+	{
+		"countyId": 32,
+		"countyName": "Plumas",
+		"cities": [
+			{ "value": 2, "label" : "Blairsden" },
+			{ "value": 1, "label" : "Portola" },
+			{ "value": 3, "label" : "Quincy" }		
+		]
+	},
+	{
+		"countyId": 33,
+		"countyName": "Riverside",
+		"cities": [
+			{ "value": 1, "label" : "Banning" },
+			{ "value": 2, "label" : "Beaumont" },
+			{ "value": 3, "label" : "Blythe" },
+			{ "value": 4, "label" : "Calimesa" },
+			{ "value": 5, "label" : "Canyon Lake" },
+			{ "value": 6, "label" : "Cathedral City" },
+			{ "value": 7, "label" : "Coachella" },
+			{ "value": 8, "label" : "Corona" },
+			{ "value": 9, "label" : "Desert Hot Springs" },
+			{ "value": 10, "label" : "Eastvale" },
+			{ "value": 11, "label" : "Hemet" },
+			{ "value": 12, "label" : "Indian Wells" },
+			{ "value": 13, "label" : "Indio" },
+			{ "value": 29, "label" : "Indio Hills" },
+			{ "value": 14, "label" : "Jurupa Valley" },
+			{ "value": 15, "label" : "La Quinta" },
+			{ "value": 16, "label" : "Lake Elsinore" },
+			{ "value": 17, "label" : "Menifee" },
+			{ "value": 18, "label" : "Moreno Valley" },
+			{ "value": 19, "label" : "Murrieta" },
+			{ "value": 20, "label" : "Norco" },
+			{ "value": 21, "label" : "Palm Desert" },
+			{ "value": 22, "label" : "Palm Springs" },
+			{ "value": 23, "label" : "Perris" },
+			{ "value": 24, "label" : "Rancho Mirage" },
+			{ "value": 25, "label" : "Riverside" },
+			{ "value": 26, "label" : "San Jacinto" },
+			{ "value": 27, "label" : "Temecula" },
+			{ "value": 28, "label" : "Wildomar" }		
+		]
+	},
+	{
+		"countyId": 34,
+		"countyName": "Sacramento",
+		"cities": [
+			{ "value": 1, "label" : "Citrus Heights" },
+			{ "value": 2, "label" : "Elk Grove" },
+			{ "value": 3, "label" : "Folsom" },
+			{ "value": 4, "label" : "Galt" },
+			{ "value": 5, "label" : "Isleton" },
+			{ "value": 6, "label" : "Rancho Cordova" },
+			{ "value": 8, "label" : "Rancho Murieta" },
+			{ "value": 7, "label" : "Sacramento" }		
+		]
+	},
+	{
+		"countyId": 35,
+		"countyName": "San Benito",
+		"cities": [
+			{ "value": 1, "label" : "Hollister" },
+			{ "value": 2, "label" : "San Juan Bautista" }		
+		]
+	},
+	{
+		"countyId": 36,
+		"countyName": "San Bernardino",
+		"cities": [
+			{ "value": 1, "label" : "Adelanto" },
+			{ "value": 2, "label" : "Apple Valley" },
+			{ "value": 3, "label" : "Barstow" },
+			{ "value": 4, "label" : "Big Bear Lake" },
+			{ "value": 5, "label" : "Chino" },
+			{ "value": 6, "label" : "Chino Hills" },
+			{ "value": 7, "label" : "Colton" },
+			{ "value": 8, "label" : "Fontana" },
+			{ "value": 9, "label" : "Grand Terrace" },
+			{ "value": 10, "label" : "Hesperia" },
+			{ "value": 11, "label" : "Highland" },
+			{ "value": 12, "label" : "Loma Linda" },
+			{ "value": 13, "label" : "Montclair" },
+			{ "value": 14, "label" : "Needles" },
+			{ "value": 15, "label" : "Ontario" },
+			{ "value": 16, "label" : "Rancho Cucamonga" },
+			{ "value": 17, "label" : "Redlands" },
+			{ "value": 18, "label" : "Rialto" },
+			{ "value": 19, "label" : "San Bernardino" },
+			{ "value": 20, "label" : "Twentynine Palms" },
+			{ "value": 21, "label" : "Upland" },
+			{ "value": 22, "label" : "Victorville" },
+			{ "value": 23, "label" : "Yucaipa" },
+			{ "value": 24, "label" : "Yucca Valley" }		
+		]
+	},
+	{
+		"countyId": 37,
+		"countyName": "San Diego",
+		"cities": [
+			{ "value": 1, "label" : "Carlsbad" },
+			{ "value": 2, "label" : "Chula Vista" },
+			{ "value": 3, "label" : "Coronado" },
+			{ "value": 4, "label" : "Del Mar" },
+			{ "value": 5, "label" : "El Cajon" },
+			{ "value": 6, "label" : "Encinitas" },
+			{ "value": 7, "label" : "Escondido" },
+			{ "value": 19, "label" : "Fallbrook" },
+			{ "value": 8, "label" : "Imperial Beach" },
+			{ "value": 20, "label" : "La Jolla" },
+			{ "value": 9, "label" : "La Mesa" },
+			{ "value": 10, "label" : "Lemon Grove" },
+			{ "value": 11, "label" : "National City" },
+			{ "value": 12, "label" : "Oceanside" },
+			{ "value": 21, "label" : "Pauma Valley" },
+			{ "value": 13, "label" : "Poway" },
+			{ "value": 14, "label" : "San Diego" },
+			{ "value": 15, "label" : "San Marcos" },
+			{ "value": 16, "label" : "Santee" },
+			{ "value": 17, "label" : "Solana Beach" },
+			{ "value": 18, "label" : "Vista" }		
+		]
+	},
+	{
+		"countyId": 38,
+		"countyName": "San Francisco",
+		"cities": [
+			{ "value": 1, "label" : "San Francisco"}
+		]
+	},
+	{
+		"countyId": 39,
+		"countyName": "San Joaquin",
+		"cities": [
+			{ "value": 1, "label" : "Escalon" },
+			{ "value": 2, "label" : "Lathrop" },
+			{ "value": 3, "label" : "Lodi" },
+			{ "value": 4, "label" : "Manteca" },
+			{ "value": 5, "label" : "Ripon" },
+			{ "value": 6, "label" : "Stockton" },
+			{ "value": 7, "label" : "Tracy" }
+		]
+	},
+	{
+		"countyId": 40,
+		"countyName": "San Luis Obispo",
+		"cities": [
+			{ "value": 1, "label" : "Arroyo Grande" },
+			{ "value": 2, "label" : "Atascadero" },
+			{ "value": 8, "label" : "Cambria" },
+			{ "value": 3, "label" : "Grover Beach" },
+			{ "value": 4, "label" : "Morro Bay" },
+			{ "value": 9, "label" : "Nipomo" },
+			{ "value": 5, "label" : "Paso Robles" },
+			{ "value": 6, "label" : "Pismo Beach" },
+			{ "value": 7, "label" : "San Luis Obispo" }			
+		]
+	},
+	{
+		"countyId": 41,
+		"countyName": "San Mateo",
+		"cities": [
+			{ "value": 1, "label" : "Atherton" },
+			{ "value": 2, "label" : "Belmont" },
+			{ "value": 3, "label" : "Brisbane" },
+			{ "value": 4, "label" : "Burlingame" },
+			{ "value": 5, "label" : "Colma" },
+			{ "value": 6, "label" : "Daly City" },
+			{ "value": 7, "label" : "East Palo Alto" },
+			{ "value": 8, "label" : "Foster City" },
+			{ "value": 9, "label" : "Half Moon Bay" },
+			{ "value": 10, "label" : "Hillsborough" },
+			{ "value": 11, "label" : "Menlo Park" },
+			{ "value": 12, "label" : "Millbrae" },
+			{ "value": 13, "label" : "Pacifica" },
+			{ "value": 14, "label" : "Portola Valley" },
+			{ "value": 15, "label" : "Redwood City" },
+			{ "value": 16, "label" : "San Bruno" },
+			{ "value": 17, "label" : "San Carlos" },
+			{ "value": 18, "label" : "San Mateo" },
+			{ "value": 19, "label" : "South San Francisco" },
+			{ "value": 20, "label" : "Woodside" }			
+		]
+	},
+	{
+		"countyId": 42,
+		"countyName": "Santa Barbara",
+		"cities": [
+			{ "value": 1, "label" : "Buellton" },
+			{ "value": 2, "label" : "Carpinteria" },
+			{ "value": 3, "label" : "Goleta" },
+			{ "value": 4, "label" : "Guadalupe" },
+			{ "value": 5, "label" : "Lompoc" },
+			{ "value": 6, "label" : "Santa Barbara" },
+			{ "value": 7, "label" : "Santa Maria" },
+			{ "value": 8, "label" : "Solvang" }
+		]
+	},
+	{
+		"countyId": 43,
+		"countyName": "Santa Clara",
+		"cities": [
+			{ "value": 1, "label" : "Campbell" },
+			{ "value": 2, "label" : "Cupertino" },
+			{ "value": 3, "label" : "Gilroy" },
+			{ "value": 4, "label" : "Los Altos" },
+			{ "value": 5, "label" : "Los Altos Hills" },
+			{ "value": 6, "label" : "Los Gatos" },
+			{ "value": 7, "label" : "Milpitas" },
+			{ "value": 8, "label" : "Monte Sereno" },
+			{ "value": 9, "label" : "Morgan Hill" },
+			{ "value": 10, "label" : "Mountain View" },
+			{ "value": 11, "label" : "Palo Alto" },
+			{ "value": 12, "label" : "San Jose" },
+			{ "value": 13, "label" : "Santa Clara" },
+			{ "value": 14, "label" : "Saratoga" },
+			{ "value": 15, "label" : "Sunnyvale" }
+		]
+	},
+	{
+		"countyId": 44,
+		"countyName": "Santa Cruz",
+		"cities": [
+			{ "value": 1, "label" : "Capitola" },
+			{ "value": 2, "label" : "Santa Cruz" },
+			{ "value": 3, "label" : "Scotts Valley" },
+			{ "value": 4, "label" : "Watsonville" }
+		]
+	},
+	{
+		"countyId": 45,
+		"countyName": "Shasta",
+		"cities": [
+			{ "value": 1, "label" : "Anderson" },
+			{ "value": 2, "label" : "Redding" },
+			{ "value": 3, "label" : "Shasta Lake" }	
+		]
+	},
+	{
+		"countyId": 46,
+		"countyName": "Sierra",
+		"cities": [
+			{ "value": 4, "label" : "Loyalton" }
+		]
+	},
+	{
+		"countyId": 47,
+		"countyName": "Siskiyou",
+		"cities": [
+			{ "value": 1, "label" : "Dorris" },
+			{ "value": 2, "label" : "Dunsmuir" },
+			{ "value": 10, "label" : "Edgewood" },
+			{ "value": 3, "label" : "Etna" },
+			{ "value": 4, "label" : "Fort Jones" },
+			{ "value": 5, "label" : "Montague" },
+			{ "value": 6, "label" : "Mount Shasta" },
+			{ "value": 7, "label" : "Tulelake" },
+			{ "value": 8, "label" : "Weed" },
+			{ "value": 9, "label" : "Yreka" }
+		]
+	},
+	{
+		"countyId": 48,
+		"countyName": "Solano",
+		"cities": [
+			{ "value": 1, "label" : "Benicia" },
+			{ "value": 2, "label" : "Dixon" },
+			{ "value": 3, "label" : "Fairfield" },
+			{ "value": 4, "label" : "Rio Vista" },
+			{ "value": 5, "label" : "Suisun City" },
+			{ "value": 6, "label" : "Vacaville" },
+			{ "value": 7, "label" : "Vallejo" }	
+		]
+	},
+	{
+		"countyId": 49,
+		"countyName": "Sonoma",
+		"cities": [
+			{ "value": 1, "label" : "Cloverdale" },
+			{ "value": 2, "label" : "Cotati" },
+			{ "value": 3, "label" : "Healdsburg" },
+			{ "value": 4, "label" : "Petaluma" },
+			{ "value": 5, "label" : "Rohnert Park" },
+			{ "value": 6, "label" : "Santa Rosa" },
+			{ "value": 7, "label" : "Sebastopol" },
+			{ "value": 8, "label" : "Sonoma" },
+			{ "value": 9, "label" : "Windsor" }		
+		]
+	},
+	{
+		"countyId": 50,
+		"countyName": "Stanislaus",
+		"cities": [
+			{ "value": 1, "label" : "Ceres" },
+			{ "value": 2, "label" : "Hughson" },
+			{ "value": 3, "label" : "Modesto" },
+			{ "value": 4, "label" : "Newman" },
+			{ "value": 5, "label" : "Oakdale" },
+			{ "value": 6, "label" : "Patterson" },
+			{ "value": 7, "label" : "Riverbank" },
+			{ "value": 8, "label" : "Turlock" },
+			{ "value": 9, "label" : "Waterford" }
+		]
+	},
+	{
+		"countyId": 51,
+		"countyName": "Sutter",
+		"cities": [
+			{ "value": 1, "label" : "Live Oak" },
+			{ "value": 2, "label" : "Yuba City" }			
+		]
+	},
+	{
+		"countyId": 52,
+		"countyName": "Tehama",
+		"cities": [
+			{ "value": 1, "label" : "Corning" },
+			{ "value": 4, "label" : "Mineral" },
+			{ "value": 2, "label" : "Red Bluff" },
+			{ "value": 3, "label" : "Tehama" }			
+		]
+	},
+	{
+		"countyId": 53,
+		"countyName": "Trinity",
+		"cities": [
+			{ "value": 1, "label" : "Hayfork" }
+		]
+	},
+	{
+		"countyId": 54,
+		"countyName": "Tulare",
+		"cities": [
+			{ "value": 1, "label" : "Dinuba" },
+			{ "value": 2, "label" : "Exeter" },
+			{ "value": 3, "label" : "Farmersville" },
+			{ "value": 9, "label" : "Ivanhoe" },
+			{ "value": 4, "label" : "Lindsay" },
+			{ "value": 5, "label" : "Porterville" },
+			{ "value": 6, "label" : "Tulare" },
+			{ "value": 7, "label" : "Visalia" },
+			{ "value": 8, "label" : "Woodlake" }			
+		]
+	},
+	{
+		"countyId": 55,
+		"countyName": "Tuolumne",
+		"cities": [
+			{ "value": 1, "label" : "Sonora" }
+		]
+	},
+	{
+		"countyId": 56,
+		"countyName": "Ventura",
+		"cities": [
+			{ "value": 1, "label" : "Camarillo" },
+			{ "value": 2, "label" : "Fillmore" },
+			{ "value": 3, "label" : "Moorpark" },
+			{ "value": 4, "label" : "Ojai" },
+			{ "value": 5, "label" : "Oxnard" },
+			{ "value": 6, "label" : "Port Hueneme" },
+			{ "value": 7, "label" : "Santa Paula" },
+			{ "value": 8, "label" : "Simi Valley" },
+			{ "value": 9, "label" : "Thousand Oaks" },
+			{ "value": 10, "label" : "Ventura" }			
+		]
+	},
+	{
+		"countyId": 57,
+		"countyName": "Yolo",
+		"cities": [
+			{ "value": 1, "label" : "Davis" },
+			{ "value": 2, "label" : "West Sacramento" },
+			{ "value": 3, "label" : "Winters" },
+			{ "value": 4, "label" : "Woodland" }			
+		]
+	},
+	{
+		"countyId": 58,
+		"countyName": "Yuba",
+		"cities": [
+			{ "value": 1, "label" : "Marysville" },
+			{ "value": 2, "label" : "Wheatland" }			
+		]
+	}	
+]

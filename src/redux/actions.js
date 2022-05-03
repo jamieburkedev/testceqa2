@@ -62,3 +62,6 @@ export const getCountiesSuccess = createAction(C.GET_COUNTIES_SUCCESS);
 
 export const getEditDocumentCounties = createAction(C.GET_EDIT_DOCUMENT_COUNTIES);
 export const getEditDocumentCountiesSuccess = createAction(C.GET_EDIT_DOCUMENT_COUNTIES_SUCCESS);
+
+export const getCities = createAction(C.GET_CITIES);
+export const getCitiesSuccess = createAction(C.GET_CITIES_SUCCESS);

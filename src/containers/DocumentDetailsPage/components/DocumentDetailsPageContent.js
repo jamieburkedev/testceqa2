@@ -425,7 +425,7 @@ export const DocumentDetailsPageContent = (props) => {
             <hr />
             {documentWidget('Counties', 'Counties are ...', documentSelector.countiesCount, 'editCounties', 'Edit', openEditDocumentCountyDialog)}
             <hr />
-            {documentWidget('Cities', 'Cities are ...', documentSelector.citiesCount, 'editCities', 'Edit', editLeft, 'addCities', 'Add', editRight)}
+            {documentWidget('Cities', 'Cities are ...', documentSelector.citiesCount, 'editCounties', 'Edit', openEditDocumentCountyDialog)}
             <hr />
             {documentWidget('Location Details', 'Location Details are ...', null, 'editLocationDetails', 'Edit', editLeft, 'addLocationDetails', 'Add', editRight)}
             <hr />

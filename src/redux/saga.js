@@ -21,6 +21,7 @@ import dummyDocumentAttachments from '../dummyData/documentAttachments.json';
 import dummyStates from '../dummyData/states.json';
 import dummyRegions from '../dummyData/regions.json';
 import dummyCounties from '../dummyData/counties.json';
+import dummyCities from '../dummyData/cities.json';
 
 const { EXAMPLE_API, AUTHENTICATION_TYPES } = window.config;
 
@@ -271,6 +272,16 @@ export function* getProjects(input) {
   yield put(actions.getProjectsSuccess(dummyGetProjectsAPI(input.payload)));
 }
 
+const dummyGetCitiesAPI = () => {
+  const cities = dummyCities;
+
+  return cities;
+};
+
+export function* getCities() {
+  yield put(actions.getCitiesSuccess(dummyGetCitiesAPI()));
+}
+
 export function* initApp(input) {
   const { authenticationMode, msalConfig } = input.payload;
 
@@ -302,6 +313,7 @@ export function* initApp(input) {
     yield getStates();
     yield getRegions();
     yield getCounties();
+    yield getCities();
   }
 }
 
@@ -325,5 +337,6 @@ export default function* exampleSaga() {
     takeEvery(C.GET_EDIT_DOCUMENT_REGIONS, withAsync(getEditDocumentRegions)),
     takeEvery(C.GET_COUNTIES, withAsync(getCounties)),
     takeEvery(C.GET_EDIT_DOCUMENT_COUNTIES, withAsync(getEditDocumentCounties)),
+    takeEvery(C.GET_CITIES, withAsync(getCities)),
   ]);
 }
